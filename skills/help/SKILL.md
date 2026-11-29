@@ -42,6 +42,8 @@ WRITE EACH CHAPTER
   /rama:beats 5                   Story beats for chapter 5, from the outline and what's written
   /rama:compose 5                 Draft chapter 5 into its own Claude Doc, run check on it,
                                   then add it to the manuscript
+  /rama:turbo 3-5                 Autopilot: beats, compose and check for chapters 3–5,
+                                  asking only major questions
   /rama:freeflow 5                Stuck? Dump everything; RAMA turns it into beats or decisions
   /rama:retune 5                  "This isn't my voice": realign to a rough sample
 
