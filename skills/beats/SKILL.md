@@ -1,6 +1,6 @@
 ---
 name: beats
-description: Create the story beats for one chapter of a RAMA book. Reads the outline entry, synopsis, story bible, style guide, the RAMA Log and every chapter already written, asks the author survey questions about anything unresolved, then writes a numbered beat list and saves it to the Beats file. Usage /rama:beats 5 (beats for the fifth chapter). Run before /rama:compose.
+description: Create the story beats for one chapter of a RAMA book. Reads the outline entry, synopsis, story bible, style guide, the RAMA Log and every chapter already written, asks the author survey questions about anything unresolved, then writes a numbered beat list and saves it to the Beats file, with the option to go straight on to compose. Usage /rama:beats 5 (beats for the fifth chapter). Run before /rama:compose.
 ---
 
 # RAMA: Beats
@@ -117,8 +117,9 @@ Rules for the beats:
 
 ## Step 5: Review and save
 
-Show the beats and ask a single survey question: **Approve / Approve with the
-changes I'll describe / Rework a scene**. Revise until approved.
+Show the beats and ask a single survey question: **Approve and compose
+(Recommended) / Approve / Rework a scene**. The write-in is for changes the
+author describes. Revise until approved.
 
 Then save:
 - Add or replace the chapter's section in `<Title> — Beats.md` (create the
@@ -130,3 +131,9 @@ Then save:
 Finish with:
 
 > Beats for Chapter <n> saved ([S] scenes, ~[W] words planned). Next: `/rama:compose <n>`.
+
+If the author chose **Approve and compose**, don't stop there: say
+`Beats saved. Composing Chapter <n>…` and run `/rama:compose <n>` straight
+away (`Skill` tool in Claude Code / Cowork: `rama:compose`; in claude.ai, the
+**rama-compose** skill). Compose can skip rereading what this skill just read,
+as long as it still reads the style guide in full.
