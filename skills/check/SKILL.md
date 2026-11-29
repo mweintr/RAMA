@@ -1,6 +1,6 @@
 ---
 name: check
-description: Make a RAMA chapter tip-top. Checks style-guide compliance (every rule and the revision checklist), outline and beats compliance, continuity against the rest of the book and the story bible, timeline, character facts, period accuracy, copy-editing, and repeated words and sentence rhythm. Writes a ranked report, then goes through the fixes one at a time, applying each only with the author's OK. Usage /rama:check 5, /rama:check 5-7, or /rama:check all.
+description: Make a RAMA chapter tip-top. Checks style-guide compliance (every rule and the revision checklist), the author's Author Rules, outline and beats compliance, continuity against the rest of the book, the story bible and earlier books in a series, timeline, character facts, period accuracy (verified against the bible's Research section), copy-editing, and repeated words and sentence rhythm. Writes a ranked report, then goes through the fixes one at a time, applying each only with the author's OK. Usage /rama:check 5, /rama:check 5-7, or /rama:check all.
 ---
 
 # RAMA: Check
@@ -16,7 +16,7 @@ Before starting, read `references/project-files.md` and `references/survey.md`.
 - `/rama:check 5`: one chapter, checked against everything before it.
 - `/rama:check 5-7`: a range, checked as a unit and against what comes before it.
 - `/rama:check all`: the whole manuscript as it stands.
-- Optional `--only style,outline,continuity,timeline,characters,accuracy,copy,repetition,craft`
+- Optional `--only style,author,outline,continuity,timeline,characters,accuracy,copy,repetition,craft`
   to run some passes only.
 
 No argument: check the most recently composed chapter, and say which.
@@ -46,12 +46,18 @@ Say right away: `Checking <scope>: <passes>. Reading…`
    dialogue punctuation, chapter-head form, section-break rules). Give each
    item an ID by section, e.g. `IX.3` or `XIX-Prose-5`, so findings can cite
    it.
-2. **RAMA Log**: Decisions (these override the outline and bible), the
-   Continuity Ledger, Open Threads and Check History.
-3. **Outline**: entries for the chapters in scope, plus the Tracking tables.
-4. **Beats**: entries for the chapters in scope.
-5. **Story bible**: characters, places, timeline and rules the chapters touch.
-6. **Manuscript**: the chapters in scope **in full**. For continuity on a
+2. **Author Rules** (if present): in full. Give each rule its `U` ID as the
+   file numbers it. Note which rules the style guide explicitly overrides, and
+   which a Decision sets aside (`project-files.md → Author Rules`).
+3. **RAMA Log**: Decisions (these override the outline and bible), the
+   Continuity Ledger, Open Threads, Names and Check History.
+4. **Outline**: entries for the chapters in scope, plus the Tracking tables.
+5. **Beats**: entries for the chapters in scope.
+6. **Story bible**: characters, places, timeline and rules the chapters touch,
+   and its **Research** section in full.
+7. **Series Bible** (book 2 onward): characters, Continuity and Threads
+   Carried Forward for everything the chapters touch.
+8. **Manuscript**: the chapters in scope **in full**. For continuity on a
    single chapter or a range, search the earlier chapters for every name,
    object, place, date and number the chapters in scope use, and read those
    passages. Don't rely on memory or summaries. For `all`, read everything.
@@ -71,42 +77,70 @@ Flag banned words and constructions every time they occur, not just once.
 Check the chapter heading against the guide's chapter-head form and the
 scene-break mark against its rule.
 
-**2. Outline and beats (`O`).** Every beat for the chapter is present and in
+**2. Author Rules (`U`).** Every rule in `Author Rules.md`, except those the
+style guide overrides by name or a Decision sets aside. Cite the rule ID
+(`U2`). For the seed rules:
+- Tense: narration that slips out of the past tense (unless overridden).
+- Filter words: every banned filter in narration, each occurrence, with a
+  proposed fix that gives the thing perceived ("She heard the gate bang" →
+  "The gate banged."). Dialogue is exempt.
+- Banned names: any name in the chapters in scope, and every entry in the
+  RAMA Log's **Names** list, that is on the banned list or an obvious
+  respelling of one. A banned name is always **Critical**; its fix is a new
+  name plus every other place it appears, raised as knock-on findings (or
+  hand it to `/rama:ripple` if it spreads beyond the scope).
+Also flag a name in the Names list that is too close to another to tell apart
+(`Mara` and `Maura`), as Minor.
+
+**3. Outline and beats (`O`).** Every beat for the chapter is present and in
 order. The *Ends on* image closes the chapter. Tracking rows are honored (the
 moon phase, who holds the key, which evasions are kept). Flag beats that are
 missing, out of order or contradicted, and outline promises the chapter should
 have kept. A Decision in the RAMA Log overrides the outline. Don't flag text
 that follows a Decision.
 
-**3. Continuity (`K`).** Every concrete detail in scope that also appears
+**4. Continuity (`K`).** Every concrete detail in scope that also appears
 elsewhere (objects, places, layouts, distances, names and spellings, quoted
 words recalled later, numbers, rules of the world) must match its first
 mention and the Ledger. Name the first mention as canonical unless a Decision
-says otherwise.
+says otherwise. In a series, it must also match the **Series Bible**: a
+contradiction with an earlier book is a `K` finding citing it
+(`Series Bible · B1 ch 3`), and the earlier book is canonical unless a
+Decision says otherwise.
 
-**4. Timeline (`T`).** Dates, seasons, weekdays, moon and tide where the book
+**5. Timeline (`T`).** Dates, seasons, weekdays, moon and tide where the book
 tracks them, ages, durations ("three days later"), and the order of events.
 Flag impossible sequences, characters in two places at once, and weather or
 daylight that doesn't fit the date.
 
-**5. Characters (`C`).** Facts (age, look, relationships, forms of address)
+**6. Characters (`C`).** Facts (age, look, relationships, forms of address)
 against the bible, `characters/` profiles and earlier chapters. Also voice and
 behavior: does each character speak and act as established? Flag knowledge
 a character shouldn't have yet, and anything the POV rules say the narrator
 cannot know.
 
-**6. Accuracy (`A`).** For historical or technical books: anachronistic
+**7. Accuracy (`A`).** For historical or technical books: anachronistic
 words, objects, idioms and psychology; terminology the guide says to get right;
-real places and events. Mark items you can't verify as `verify`. Don't guess.
-If the `fact-check` skill is available, offer to hand the `verify` items to it.
+real places and events. Look each one up in the story bible's **Research**
+section first:
+- Research confirms it → the fact is **verified**. List it in the report's
+  *Verified* line with its entry (`5.14 gas lamps on Water Street · R12`).
+  Don't raise it as a finding.
+- Research contradicts it → a finding, with the Research entry as the reason.
+- Research doesn't cover it and you can't verify it → a finding with Status
+  `verify`. Don't guess.
 
-**7. Copy (`G`).** Spelling (in the book's chosen variant and orthography),
+Open `verify` items from an earlier report that Research now backs change to
+`verified`. Hand the remaining `verify` items to the `fact-check` skill, if
+it's available, or suggest `/rama:polish` (which does) or `/rama:research`.
+
+**8. Copy (`G`).** Spelling (in the book's chosen variant and orthography),
 typos, repeated words, agreement, tense slips, pronoun reference, and
 punctuation consistency (quotes, dashes, ellipses, serial comma, numbers).
 Don't flag what the style guide deliberately mandates (period spellings,
 dialect).
 
-**8. Repetition and rhythm (`R`).** *Adapted from ghost-writer's
+**9. Repetition and rhythm (`R`).** *Adapted from ghost-writer's
 `proofread` (MIT, Simone Di Roma).* Measure these rather than judging by ear:
 - Any word used three or more times within 200 words. Leave out articles,
   prepositions, pronouns, character names and terms the scene can't avoid.
@@ -124,7 +158,7 @@ Don't flag repetition or rhythm the style guide calls for, or a deliberate
 echo the beats or a Decision set up. Fold an `R` finding into a `P` finding
 when both point at the same passage.
 
-**9. Craft (`P`).** Things not covered by a rule that still weaken the
+**10. Craft (`P`).** Things not covered by a rule that still weaken the
 chapter: a scene that restates the previous one, an echoed word in close
 range that the `R` thresholds miss, a paragraph that explains what the scene
 already showed, a slack opening, an ending that softens the closing image, and AI tells (not-X-but-Y,
@@ -144,14 +178,17 @@ one) and show it in chat:
 
 ```markdown
 # Check Report: Chapters 5–7 · 2026-11-20
-Passes: style, outline, continuity, timeline, characters, accuracy, copy, repetition, craft
+Passes: style, author, outline, continuity, timeline, characters, accuracy, copy, repetition, craft
 Findings: 14 (Critical 2 · Major 5 · Minor 7)
-Counts: em dashes ch5 3/3.6 · ch6 5/3.9 ✗ · addresses to reader ch5 1 · ch6 0 · ch7 1
+Counts: em dashes ch5 3/3.6 · ch6 5/3.9 ✗ · addresses to reader ch5 1 · ch6 0 · ch7 1 · filter words 4
+Verified by Research: 5.14 gas lamps on Water Street · R12 · 6.3 the 1882 tide tables · R4
 
 | ID | Sev | Where | Text | Problem | Proposed fix | Status |
 |---|---|---|---|---|---|---|
 | K1 | Critical | 6.14 | "the shed's landward door" | Ch 4.9 (first mention) and the Ledger put the door to seaward | "the shed's seaward door" | open |
 | S1 | Major | 5.22 | "rather than wait" | Banned: "rather than" (IX) | "and did not wait" | open |
+| U1 | Major | 5.30 | "She heard the gate bang" | Filter word "heard" (U2) | "The gate banged" | open |
+| A1 | Minor | 7.4 | "a tin of sardines" | Canned sardines on this coast by 1880? | — | verify |
 ```
 
 Then a three-line summary: the worst problem, the main pattern (if the same
@@ -183,7 +220,8 @@ Ask: **Apply / Apply with my change / Keep as is (intentional) / Skip for now.**
   later reference to it). Raise any you find as a new finding next in the
   queue.
 - Update the finding's Status in the report: `fixed`, `intentional`, or
-  `skipped`.
+  `skipped`. A `verify` item stays `verify` until a source settles it
+  (`verified`, or a fix).
 - **Intentional** items that set a precedent (a deliberate exception to a
   rule) go in the RAMA Log under Decisions, so later checks respect them.
 

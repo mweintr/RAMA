@@ -18,6 +18,11 @@ The goal is not a biography. It is a **behavioral map**: given any situation, ho
 
 Read the story bible's entry for this character, every Decision about them, and (if the book is under way) the passages in the manuscript where they appear. **Don't ask what the files already answer.** Show the author what is already established, and ask only about the gaps.
 
+Read `Author Rules.md` too (see `project-files.md → Author Rules`), and the Series Bible's entry for this character if the book is part of a series (what earlier books established is fixed; ask only about what has changed since).
+
+- If the character's name, or a nickname, is on the Author Rules' banned list (or an obvious respelling of one), say so before the interview, and offer three replacement names that fit the book, plus a write-in. A rename in a book under way is a job for `/rama:ripple`; offer it.
+- Write the profile itself under the Author Rules: past-tense narration where the profile narrates, no filter words in its descriptions. Voice samples are dialogue, so they're exempt.
+
 Check if a `characters/` directory exists in the project folder. If not, create it.
 Check if a file `characters/[character-name].md` already exists. If yes, ask:
 > A profile for [character] already exists. Do you want to update it or start from scratch?

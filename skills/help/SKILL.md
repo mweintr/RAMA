@@ -35,21 +35,30 @@ RAMA · COMMAND REFERENCE
 
 START A BOOK
   /rama:brainstorm [seed]         From nothing or a seed to one story concept
-  /rama:config                    Check the project files, fill gaps, write the RAMA Log
+  /rama:config                    Check the project files, fill gaps, write the RAMA Log;
+                                  creates Author Rules; imports earlier books in a series
   /rama:character-interview Name  Deep profile for an important character (optional)
+  /rama:research 5 · "topic"      Sourced period, place and trade facts for the bible,
+                                  before beats
 
 WRITE EACH CHAPTER
   /rama:beats 5                   Story beats for chapter 5, from the outline and what's written
   /rama:compose 5                 Draft chapter 5 into its own Claude Doc, run check on it,
                                   then add it to the manuscript
-  /rama:turbo 3-5                 Autopilot: beats, compose and check for chapters 3–5,
-                                  asking only major questions
+  /rama:turbo 3-5 [--polish]      Autopilot: beats, compose and check for chapters 3–5,
+                                  asking only major questions; --polish adds polish
   /rama:freeflow 5                Stuck? Dump everything; RAMA turns it into beats or decisions
   /rama:retune 5                  "This isn't my voice": realign to a rough sample
 
 CHECK AND REVISE
-  /rama:check 5 · 5-7 · all       Style guide, beats, continuity, timeline, characters,
-                                  accuracy, copy, repetition and rhythm, craft; fixes with your OK
+  /rama:check 5 · 5-7 · all       Style guide, Author Rules, beats, continuity, timeline,
+                                  characters, accuracy, copy, repetition and rhythm, craft;
+                                  fixes with your OK
+  /rama:polish 5 · 5-7 · all      Line triage and line edit, fact-check of verify items,
+                                  humanizer pass; each change with your OK
+  /rama:ripple "change"           A decision changed: find and fix every place it touches
+  /rama:structure                 Whole-book report (tension, length, POV, threads,
+                                  repeated scenes) as a shareable artifact
   /rama:character-check 5 Name    One character's voice, behavior and knowledge in a chapter
   /rama:demolish 5                Hostile read for logic, motivation, stakes, POV cheats
   /rama:review 5 editor · all     Persona reads: editor, target reader, hostile reader,
@@ -58,7 +67,9 @@ CHECK AND REVISE
   /rama:corrections [print]       Review PDF with paragraph IDs, then apply your annotations
 
 FINISH
-  /rama:compile [docx|epub|md]    Build the book: .md, .docx and .epub
+  /rama:compile [docx|epub|md|matter]
+                                  Front and back matter, then build .md, .docx and .epub
+  /rama:pitch [piece]             Synopsis for agents, blurb, logline, comps
 
 ANY TIME
   /rama:resume                    Where the book stands and the one next step
