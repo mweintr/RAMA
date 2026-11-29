@@ -1,6 +1,6 @@
 ---
 name: turbo
-description: Autopilot for RAMA. Runs beats, compose and check for one chapter or a range, in order, and answers the skills' own survey questions with its best judgment instead of asking. Stops for the author only on a major question, writes each chapter to its own .md file and the manuscript, logs every call it made, and ends with a summary to review. Usage /rama:turbo 5, or /rama:turbo 3-5.
+description: Autopilot for RAMA. Runs beats, compose and check for one chapter or a range, in order, and answers the skills' own survey questions with its best judgment instead of asking. Stops for the author only on a major question, writes each chapter to its own .md file and the manuscript, logs every call it made, and ends with a summary to review. With --polish, also runs polish on each chapter after check. Usage /rama:turbo 5, /rama:turbo 3-5, or /rama:turbo 3-5 --polish.
 ---
 
 # RAMA: Turbo
@@ -15,6 +15,9 @@ Before starting, read `references/project-files.md` and `references/survey.md`.
 
 - `/rama:turbo 5`: one chapter.
 - `/rama:turbo 3-5`: chapters 3, 4 and 5, in that order.
+- `--polish` (optional, with either form): after each chapter's check, run
+  `/rama:polish` on it too (line triage and line edit, fact-check of open
+  `verify` items, and a humanizer pass).
 
 With no number, take the first chapter that has no draft in the RAMA Log's
 Chapter Status, and say which.
@@ -29,9 +32,14 @@ overrides below. Don't reimplement them from memory.
 | Beats | `Skill` tool: `rama:beats` | the **rama-beats** skill |
 | Compose | `Skill` tool: `rama:compose` | the **rama-compose** skill |
 | Check | `Skill` tool: `rama:check` | the **rama-check** skill |
+| Polish (with `--polish`) | `Skill` tool: `rama:polish` | the **rama-polish** skill |
 
 Where turbo and a skill disagree, turbo wins. Where turbo says nothing, the
-skill's rules hold, above all the style guide's authority over the prose.
+skill's rules hold, above all the authority of the author's **Author Rules**
+and the style guide over the prose (`project-files.md → Author Rules`). Read
+`Author Rules.md` in the pre-flight. Every skill turbo runs reads it too, and
+no turbo call may break an Author Rule: invented names stay off the banned
+list and go in the RAMA Log's Names list, as beats and compose require.
 
 ## The judgment rule
 
@@ -41,7 +49,7 @@ mark it **(Recommended)**:
 
 1. A Decision in the RAMA Log settles it.
 2. The written chapters settle it (what the text has already established).
-3. The style guide settles it.
+3. The Author Rules, then the style guide, settle it.
 4. The outline, then the story bible, settle it.
 5. Otherwise, the option that keeps the most future choices open and does
    the least to the book beyond this chapter.
@@ -77,8 +85,10 @@ can't wait, then carry on.
 
 Say right away: `Turbo: Chapters <range>. Checking the project…`
 
-Read the RAMA Log and the outline, and scan the manuscript and Beats file
-headings. Then look across the **whole range** for major questions before
+Read the RAMA Log, the outline and `Author Rules.md` (if present), and scan
+the manuscript and Beats file headings. With `--polish`, check which of
+polish's companion skills are installed (linetriage, lineedit, fact-check,
+humanizer) and say in one line which are missing; polish skips those. Then look across the **whole range** for major questions before
 writing anything:
 
 - Chapters in the range that are already written. Ask once, for all of them:
@@ -139,6 +149,22 @@ with these overrides:
 - Leave a finding **open** when fixing it would change the plot or contradict
   a Decision. Those go to the author in the final summary, not mid-run.
 
+### Polish (only with `--polish`)
+
+After check, run the polish skill on the chapter, working on the chapter
+`.md` file as check does, with these overrides:
+- Skip its scope survey. Line-edit the chapter if linetriage says it needs
+  one; otherwise go straight to fact-check and humanizer.
+- Decide each proposed change yourself, by the same rules as check's fixes:
+  apply it when it's clearly right and passes the Author Rules and the style
+  guide, take the version that changes least, and leave it **open** when it
+  would change the plot, the voice or a Decision.
+- Hand fact-check every open `verify` item for the chapter. Apply a
+  correction only when the source is clear; otherwise leave the item open for
+  the summary.
+- Post one progress line: `Ch 3 · polish ✓ (lineedit 9 applied · 2 verified ·
+  humanizer 4 applied · 1 open)`.
+
 ### Save
 
 Then finish as compose's Steps 7 and 8 do, with these overrides:
@@ -158,11 +184,11 @@ When the range is done (or the run stops), show:
 
 ```
 TURBO · Chapters 3–5 · done
-| Ch | Words (target) | Beats changed | Check: fixed / open | Calls made |
-|---|---|---|---|---|
-| 3 | 3,580 (3,600) | 1 | 10 / 1 | 3 |
-| 4 | 3,710 (3,600) | 0 | 7 / 0 | 2 |
-| 5 | 3,450 (3,600) | 2 | 12 / 0 | 4 |
+| Ch | Words (target) | Beats changed | Check: fixed / open | Polish: applied / open | Calls made |
+|---|---|---|---|---|---|
+| 3 | 3,580 (3,600) | 1 | 10 / 1 | 15 / 1 | 3 |
+| 4 | 3,710 (3,600) | 0 | 7 / 0 | 6 / 0 | 2 |
+| 5 | 3,450 (3,600) | 2 | 12 / 0 | 11 / 0 | 4 |
 Book total: 18,900 / 89,000
 
 Calls to review (from the RAMA Log's Decisions):
@@ -173,8 +199,9 @@ Left open:
 - K2 · 3.18 · the ferry fare; fixing it changes the ch 7 payoff.
 ```
 
-List every `(turbo)` Decision from this run, one line each, then every open
-finding. Name the files that changed, in one line.
+Drop the Polish column when the run had no `--polish`. List every `(turbo)`
+Decision from this run, one line each, then every open finding and open
+polish item. Name the files that changed, in one line.
 
 Finish with:
 

@@ -1,6 +1,6 @@
 ---
 name: beats
-description: Create the story beats for one chapter of a RAMA book. Reads the outline entry, synopsis, story bible, style guide, the RAMA Log and every chapter already written, asks the author survey questions about anything unresolved, then writes a numbered beat list and saves it to the Beats file, with the option to go straight on to compose. Usage /rama:beats 5 (beats for the fifth chapter). Run before /rama:compose.
+description: Create the story beats for one chapter of a RAMA book. Reads the outline entry, synopsis, story bible (with its Research section), style guide, Author Rules, Series Bible, the RAMA Log and every chapter already written, asks the author survey questions about anything unresolved, then writes a numbered beat list and saves it to the Beats file, with the option to go straight on to compose. Usage /rama:beats 5 (beats for the fifth chapter). Run before /rama:compose.
 ---
 
 # RAMA: Beats
@@ -34,15 +34,23 @@ Then read, in order:
    mention it (calendar, objects, evasions, custody).
 3. **Synopsis**: in full.
 4. **Story bible**: characters and places that appear in this chapter, the
-   timeline around its dates, and its Open questions.
+   timeline around its dates, and its Open questions. Read its **Research**
+   section for every topic this chapter touches (trades, objects, places,
+   customs), and build beats on those facts.
 5. **Style guide**: POV, tense, register, structure and pacing rules,
    chapter-length and chapter-ending rules.
-6. **Manuscript**: the **full text of chapter `n−1`**, and of `n−2` if the two
+6. **Author Rules** (if present): in full. They rank above the style guide
+   unless the guide overrides one by name (`project-files.md → Author Rules`).
+   Note the banned names.
+7. **Series Bible** (book 2 onward): characters who appear in this chapter,
+   Continuity lines about them and the places used, and Threads Carried
+   Forward.
+8. **Manuscript**: the **full text of chapter `n−1`**, and of `n−2` if the two
    are in one continuous sequence. For earlier chapters, read the opening and
    closing pages, and search for every character, object and place this
    chapter will use, reading each passage where it last appeared. If chapter
    `n` itself already exists, read it too and ask whether to re-beat it.
-7. **Beats file**: earlier chapters' beats, so the structure doesn't repeat
+9. **Beats file**: earlier chapters' beats, so the structure doesn't repeat
    itself.
 
 If earlier chapters are missing (beats for 5 with only 1–3 written), say so,
@@ -62,6 +70,11 @@ chapter:
 - Choices with more than one good answer: whose scene opens the chapter,
   what's dramatized versus summarized, what's held back, how it ends.
 - Facts the beats need that no file states (a date, a distance, a name).
+  If the chapter rests on period, place or trade facts that neither the
+  bible's Research section nor any other file covers, suggest
+  `/rama:research <n>` in one line. Don't block on it.
+- Series threads (Threads Carried Forward) that this chapter could touch, and
+  anything the outline plans that contradicts an earlier book.
 
 ## Step 3: Survey
 
@@ -114,6 +127,11 @@ Rules for the beats:
   and its frame/tense rules.
 - Scene word estimates should add up to the chapter target.
 - Every survey answer must show up in a beat.
+- **Names.** When a beat needs a name no file gives (a minor character, a
+  boat, an inn), invent one that fits the period and place, and never one on
+  the Author Rules' banned list or a respelling of one. Check it against the
+  RAMA Log's Names list and the Series Bible so it doesn't clash with an
+  existing name. Mark it `(New name)` in the beat.
 
 ## Step 5: Review and save
 
@@ -126,7 +144,8 @@ Then save:
   file if needed, with `# <Title> — Beats` as its first line). Keep chapters in
   order.
 - In the RAMA Log: set Chapter Status → Beats `✓ <date>`, add new Decisions,
-  and update Open Threads.
+  update Open Threads, and add every invented name to **Names**
+  (`ch 5 · Ruth · Sharp's skiff · beats`).
 
 Finish with:
 

@@ -1,6 +1,6 @@
 ---
 name: config
-description: Configure a RAMA book project. Finds and checks the synopsis, outline, style guide and story bible (and the manuscript, if writing has started), asks the author survey questions about any gaps or contradictions, and writes the RAMA Log. If files are missing, interviews the author to build them, starting from a concept or adapting an older style guide. Run this first on every new book, and again whenever the project files change a lot. Usage /rama:config.
+description: Configure a RAMA book project. Finds and checks the synopsis, outline, style guide and story bible (and the manuscript, if writing has started), asks the author survey questions about any gaps or contradictions, and writes the RAMA Log. If files are missing, interviews the author to build them, starting from a concept or adapting an older style guide. Creates the Author Rules file that governs every book, and for book 2 of a series onward imports the earlier books into a Series Bible. Run this first on every new book, and again whenever the project files change a lot. Usage /rama:config.
 ---
 
 # RAMA: Config
@@ -17,7 +17,9 @@ Before starting, read:
 Find the project folder (see `project-files.md → Where the project lives`) and
 list every file in it. Sort each file into a role: synopsis (including a
 `## Synopsis` section inside another file), outline, style guide, story bible,
-manuscript, glyphs, characters, concept, reference. If a RAMA Log already exists,
+manuscript, glyphs, characters, concept, Author Rules, Series Bible, reference.
+Look for `Author Rules.md` in the folder above the project too (see
+`project-files.md → Author Rules`). If a RAMA Log already exists,
 read it first; this run is an update, not a fresh setup.
 
 Show the inventory in one short table and say right away which path you are
@@ -134,20 +136,84 @@ Name each new file per `project-files.md` and put it in the project folder.
 In a read-only claude.ai Project, write it to `/mnt/user-data/outputs/` and
 ask the author to add it to the Project.
 
-## Step 4: Write the RAMA Log
+## Step 4: Author Rules
+
+`Author Rules.md` holds the rules for every book the author writes (see
+`project-files.md → Author Rules`). They rank above this book's style guide.
+
+**If it exists**, read it, and check it against the style guide. Where the
+guide contradicts a rule without saying it overrides it (the guide is in
+present tense, U1 says past), ask in a survey: **The style guide overrides it
+for this book (Recommended) / The Author Rule wins; update the guide / Write
+in.** Log the answer as a Decision that names the rule.
+
+**If it's missing**, create it:
+
+1. Show the seed rules from `project-files.md` (past tense, no filter words,
+   the banned names) and ask: **Use these as a start (Recommended) / Change
+   some of them / Skip Author Rules for now.**
+2. Interview for more, in one or two survey rounds, about rules the author
+   wants in every book. Draw the options from what the author's style guide
+   already insists on, since some of its rules may really be the author's:
+   spelling variant, dialogue tags, profanity, words they never want to see,
+   more banned names. Stop when the author says it's enough.
+3. Show the whole file, revise on their notes, and save only after they
+   confirm. Number every rule `U1`, `U2`…, grouped under headings.
+
+Save it in the project folder (Claude Code / Cowork) and offer to keep the
+master copy in the folder above, so every book finds it. In a read-only
+claude.ai Project, write it to outputs and ask the author to add it to this
+Project and every other book's. Record its path under Files in the RAMA Log,
+or `Author Rules: none (skipped <date>)`.
+
+## Step 5: Series (book 2 and later)
+
+If the Concept, synopsis, bible or the author says this book follows another,
+or a Series Bible already exists, set up the series. If it's unclear, ask
+once: **Standalone (Recommended when nothing says otherwise) / Book 2 or later
+of a series / The first book of a planned series.**
+
+For book 2 onward:
+
+1. **Find the previous book's files.** Ask where they are: a folder path
+   (Claude Code / Cowork), or, in claude.ai, which files to upload into this
+   Project (other Projects can't be read): its RAMA Log, story bible,
+   `characters/` profiles, and Series Bible if it has one. Record the answer
+   in the RAMA Log's **Series** section.
+2. **Import** into `<Series> - Series Bible.md` (format in `project-files.md
+   → Series`). If the previous book already has a Series Bible, start from
+   it and add the previous book's material, so book 3 carries books 1 and 2.
+   - The previous book's **Continuity Ledger**, every line, cited `B<n> ch <c>`.
+   - Its **Open Threads** that are still open, under Threads Carried Forward.
+   - Its **characters/** profiles, each with the hard facts from its Ledger
+     and bible that changed over that book (ages, injuries, relationships).
+   - Its **Author Rules**. If this project has no `Author Rules.md`, offer to
+     copy the previous book's file in as this one's.
+3. **Survey** what the import turns up: carried-forward threads this book's
+   outline never pays off (**Pay it off here / Leave it for a later book /
+   Drop it**), and facts in this book's bible or outline that contradict an
+   earlier book.
+4. Show a summary of the Series Bible (counts per section, the threads, the
+   contradictions settled), and save it after the author approves.
+
+For the first book of a planned series, record `Series: <name> · book 1 of
+M` and stop; book 2's config imports from this one.
+
+## Step 6: Write the RAMA Log
 
 Create or update `<Title> — RAMA Log.md` in the format in `project-files.md`:
-the Project block, every Decision from this run, the Chapter Status table (one
-row per outline chapter, filled in for chapters already written), a
-Continuity Ledger seeded from the story bible's hard facts, and Open Threads.
+the Project block, the Series section (if any), every Decision from this run,
+the Chapter Status table (one row per outline chapter, filled in for chapters
+already written), a Continuity Ledger seeded from the story bible's hard
+facts, Open Threads, and an empty Names list.
 
 If `glyphs/` is missing, note it under Project as
 `Glyphs: none yet. compile will offer to draw them.` Don't create glyphs here.
 
-## Step 5: Hand off
+## Step 7: Hand off
 
 Finish with three lines at most:
 
 > Project configured: [N] chapters, [M] written. Files: [list].
-> [K] decisions logged; [J] open threads will come up in `beats`.
-> Next: `/rama:beats [first unwritten chapter]`.
+> [K] decisions logged; [J] open threads will come up in `beats`. Author Rules: [N rules | none]. [Series: book N of M, Series Bible imported.]
+> Next: `/rama:beats [first unwritten chapter]` (or `/rama:research [that chapter]` first, if the book leans on a period, place or trade the files don't yet document).

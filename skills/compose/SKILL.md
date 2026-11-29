@@ -1,6 +1,6 @@
 ---
 name: compose
-description: Ghost-write one chapter of a RAMA book from its approved beats, following the style guide to the letter. Asks any remaining questions as a survey first, drafts the full chapter into its own Claude Doc, self-checks it, runs /rama:check on it, then presents the Doc and adds the chapter to the manuscript file. Usage /rama:compose 5. Run after /rama:beats 5.
+description: Ghost-write one chapter of a RAMA book from its approved beats, following the style guide and the author's Author Rules to the letter. Asks any remaining questions as a survey first, drafts the full chapter into its own Claude Doc, self-checks it, runs /rama:check on it, then presents the Doc and adds the chapter to the manuscript file. Usage /rama:compose 5. Run after /rama:beats 5.
 ---
 
 # RAMA: Compose
@@ -29,11 +29,17 @@ Say right away: `Composing Chapter <n>: <chapter head>. Reading…`
 1. **Style guide**: **in full, every time.** It is the governing document. Pay
    special attention to banned constructions, punctuation quotas, POV limits,
    register samples and the revision checklist.
-2. **Beats**: this chapter's section, including *For compose* and [ASSUMED].
-3. **RAMA Log**: Decisions, Continuity Ledger and Open Threads.
-4. **Outline**: this chapter's entry and its Tracking rows.
-5. **Story bible**: characters, places and facts the beats touch.
-6. **Manuscript**: the **full text of the previous chapter** (for voice,
+2. **Author Rules** (if present): **in full, every time.** They rank above
+   the style guide unless the guide overrides one by name
+   (`project-files.md → Author Rules`).
+3. **Beats**: this chapter's section, including *For compose* and [ASSUMED].
+4. **RAMA Log**: Decisions, Continuity Ledger, Open Threads and Names.
+5. **Outline**: this chapter's entry and its Tracking rows.
+6. **Story bible**: characters, places and facts the beats touch, and the
+   Research entries behind any period or trade detail the beats call for.
+7. **Series Bible** (book 2 onward): the characters, places and threads the
+   beats touch, so nothing contradicts an earlier book.
+8. **Manuscript**: the **full text of the previous chapter** (for voice,
    rhythm and the exact handoff), plus the opening of the first chapter as a
    voice anchor. Look up the earlier passage behind every Continuity Ledger
    fact the beats rely on.
@@ -62,11 +68,18 @@ Write the whole chapter in one pass, in the manuscript format from
 Prose discipline:
 - **The style guide wins** over your own habits, the outline's wording and
   genre convention. When it bans a construction, don't use it even once.
+- **Author Rules win over the style guide**, except where the guide overrides
+  a rule by name. With the seed rules: past tense, no filter words in
+  narration, and no banned name anywhere.
 - Match the voice of the written chapters, not a generic version of the genre.
   Reread the register samples if the book has them.
 - Concrete and specific: names, objects, weather, tools and period detail
-  from the bible and outline. Never invent a fact that contradicts the Ledger.
-  When you must invent one (a minor name, a distance), log it in Step 8.
+  from the bible, its Research section and the outline. Never invent a fact
+  that contradicts the Ledger or the Series Bible. When you must invent one
+  (a minor name, a distance), log it in Step 8.
+- **Names.** Never invent a name on the Author Rules' banned list, or a
+  respelling of one, and never one that clashes with a name in the RAMA Log's
+  Names list or the Series Bible. Log every name you invent in Step 8.
 - End on the image or line the beats give for *Ends on*.
 - Avoid the stock AI tells: not-X-but-Y contrasts, triads by reflex, one-line
   zingers closing paragraphs, staged openers, stacked em dashes, abstract
@@ -76,7 +89,8 @@ Prose discipline:
 ## Step 4: Self-check
 
 Go through the draft against the style guide's **Revision Checklist** (or, if
-there is none, its stated rules) and against the beats. Fix what you find
+there is none, its stated rules), every Author Rule, and the beats. Search the
+draft for each banned filter word and banned name. Fix what you find
 before going on. Count anything the guide quantifies (em dashes per 1,000
 words, addresses to the reader per chapter). Don't carry a draft you know
 breaks a rule into the next step.
@@ -159,6 +173,8 @@ must pass the style guide.
      including canonical values settled during the check.
    - Open Threads → mark payoffs and add threads opened.
    - Decisions → any choice made in this skill that changes the book.
+   - Names → every name invented in this chapter (`ch 5 · Ruth · Sharp's
+     skiff · compose`), so check can test them against the Author Rules.
 2. **Beats file**: if beats changed in drafting, update the chapter's beats to
    match what was written and mark the changes `(Changed in compose)`.
 

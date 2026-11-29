@@ -43,8 +43,12 @@ Take the first rule that applies:
 2. Open corrections in the queue → `/rama:corrections`.
 3. A chapter composed and never checked → `/rama:check <n>`.
 4. A chapter with beats and no draft → `/rama:compose <n>`.
-5. The next outline chapter has no beats → `/rama:beats <n>`.
-6. All chapters drafted and checked → `/rama:check all`, then `/rama:compile`.
+5. The next outline chapter has no beats → `/rama:beats <n>` (or
+   `/rama:research <n>` first, if the chapter leans on a period, place or
+   trade the bible's Research section doesn't cover).
+6. All chapters drafted and checked → `/rama:check all`, then
+   `/rama:structure`, `/rama:polish all` and `/rama:compile`. Mention
+   `/rama:pitch` once the book is compiled.
 
 Give one recommendation, then a single line naming one alternative if there
 is an obvious one. Don't change any files.

@@ -41,6 +41,111 @@ answer in the RAMA Log.
 | Characters | `characters/<Name>.md` | optional | Deep profiles from `character-interview`. |
 | Corrections | `<Title> — Corrections.md` | optional | Queue used by `corrections`. |
 | Concept | `<Title> — Concept.md` | created by brainstorm | The approved story concept a new book starts from. `config` builds the synopsis from it; once the synopsis exists, the synopsis wins. |
+| Author Rules | `Author Rules.md` | optional, created by config | Rules for **every book the author writes** (tense, banned words, banned character names). Rule IDs `U1`, `U2`…. See *Author Rules* below. |
+| Research | `## Research` section in the story bible | created by research | Sourced, dated facts about the period, place, trades and objects the book needs. Entry IDs `R1`, `R2`…. See *Research* below. |
+| Series Bible | `<Series> - Series Bible.md` | book 2 onward, created by config | What earlier books in the series established: characters, continuity, threads carried forward, Author Rules. See *Series* below. |
+| Matter | `<Title> - Matter.md` | created by compile | Front and back matter (dedication, epigraph, author's note, historical note, acknowledgments, About the Author). Kept out of the manuscript so chapter numbering never shifts; compile sets it into the .docx and .epub. |
+| Structure Report | `<Title> - Structure Report.md` | created by structure | Whole-book report; the interactive version is published as an artifact. |
+| Pitch | `<Title> - Pitch.md` | created by pitch | Synopsis for agents, back-cover blurb, logline, comparable titles. |
+
+## Author Rules
+
+`Author Rules.md` holds the rules that apply to **every book the author
+writes**. It is not tied to one title, so look for it in the project folder
+first, then in the folder above it (Claude Code / Cowork, where an author
+keeps one copy for all their books), then at the path the RAMA Log records.
+In claude.ai, the author adds the same file to every book's Project.
+
+Each rule has an ID (`U1`, `U2`…) so findings can cite it. `config` creates
+the file from this seed when it is missing, then interviews the author for
+more:
+
+```markdown
+# Author Rules
+
+Rules for every book I write. They sit above any single book's style guide,
+unless that guide explicitly overrides one by its ID ("Overrides U1: this book
+is told in present tense").
+
+## Prose
+- **U1 · Past tense.** Narrative prose is in the past tense unless the book's
+  style guide or the author says otherwise.
+- **U2 · No filter words.** Don't filter the scene through a character's
+  perception: give the thing perceived, not the act of perceiving. Banned as
+  filters in narration: saw, heard, felt, noticed, realized, watched, smelled,
+  tasted, sensed, wondered, knew, thought, could see, could hear.
+  ("She heard the gate bang" → "The gate banged.") Dialogue is exempt.
+
+## Names
+- **U3 · Banned character names.** Never give a character any of these names,
+  as a first name, surname or nickname, or an obvious respelling of one:
+  Elara, Alara, Volkov, Priya.
+```
+
+**Precedence for the prose**, highest first:
+
+1. A Decision in the RAMA Log that names the Author Rule it sets aside.
+2. A line in the book's style guide that explicitly overrides an Author Rule
+   (by ID or by naming the rule).
+3. Author Rules.
+4. The rest of the style guide.
+
+`U1` governs the book's narrative prose (the manuscript). Market documents
+such as a synopsis or blurb follow their own conventions (see `pitch`).
+
+## Research
+
+`/rama:research` adds a `## Research` section to the end of the story bible
+(creating the bible if the book has none). Entries are grouped by topic, and
+each fact carries its source and the date it was checked:
+
+```markdown
+## Research
+
+### Lighthouse keeping on the Maine coast, 1880s
+*Researched 2026-11-29 for ch 5, 7.*
+- **R1** · Keepers trimmed wicks and logged the light at set watches through
+  the night. — *Source:* U.S. Lighthouse Board, *Instructions to Light-Keepers*
+  (1881), §12; https://… · checked 2026-11-29 · **confirmed** (2 sources)
+- **R2** · … · **single source** / **disputed** (sources disagree: …)
+```
+
+Every entry is a fact the book can rely on, stated plainly, with dates checked
+against the book's own period. `beats` and `check` read this section, and
+`check` treats a fact Research confirms as verified.
+
+## Series
+
+For book 2 onward, the RAMA Log's **Series** section names the series, this
+book's place in it, and where the previous book's files are. `config` builds
+`<Series> - Series Bible.md` from the earlier books:
+
+```markdown
+# The Keeper's Light - Series Bible
+
+## Books
+| # | Title | Files | Imported |
+|---|---|---|---|
+| 1 | The Shape of the Sea | ../The Shape of the Sea/ | 2026-11-29 |
+
+## Author Rules
+Copied from `Author Rules.md` on 2026-11-29. The Author Rules file is canonical.
+
+## Characters
+### Harold Mace
+Profile from book 1 (`characters/Harold Mace.md`), then what changed by its end:
+- B1 ch 25 · lost the sight of his left eye.
+
+## Continuity
+### Book 1: The Shape of the Sea
+- B1 ch 3 · the shed door opens seaward, latch on the outside.
+
+## Threads Carried Forward
+- B1 ch 12 · who sent the second key? · open
+```
+
+Earlier books are cited as `B1 ch 3`. `beats`, `compose` and `check` read the
+Series Bible, and `check` flags a contradiction with it as continuity (`K`).
 
 Other `.md` files in the folder (old style guides, research notes, sample
 chapters, earlier drafts) are **reference material**. Read them when they are
@@ -113,13 +218,20 @@ it last. Keep it short and factual. Sections, in order:
 # <Title> — RAMA Log
 
 ## Project
-- Title / Author / Series (book N of M, if any)
-- Files: role → filename, one per line (canonical choices)
+- Title / Author
+- Files: role → filename, one per line (canonical choices), including
+  Author Rules (path, or `none`)
 - Chapter heading form: `## Chapter I: In Which…` (roman / words / digits)
 - Part headings: yes/no and form
 - Scene break mark: `* * *`
 - Target length: total words; per-chapter targets if the outline gives them
 - Platform notes (e.g. claude.ai Project, read-only files)
+
+## Series
+Only if the book is part of a series:
+- Series: <Series> · book N of M (M may be `?`)
+- Previous book: its folder path (Claude Code / Cowork) or its Project name (claude.ai)
+- Series Bible: `<Series> - Series Bible.md` · last imported <date>
 
 ## Decisions
 Dated one-liners for every answer the author gave in a survey that changes
@@ -140,8 +252,24 @@ time a chapter is composed or a fix is applied.
 Promises, setups and questions the text has raised and not yet paid off,
 with the chapter that raised them and the chapter the outline pays them off in.
 
+## Names
+Every name RAMA invented (a minor character, a boat, a street, an inn), with
+the chapter and the skill: `ch 5 · Ruth · Sharp's skiff · compose`. `check`
+reads this list against the Author Rules' banned names and for clashes
+(two names too alike to tell apart). Names the author supplied don't go here.
+
+## Front and Back Matter
+| Piece | Wanted | Placement | Status |
+|---|---|---|---|
+| Dedication | yes | front | approved 2026-12-02 |
+| Historical note | yes | back | drafted |
+
+Kept in `<Title> - Matter.md`. Status is `wanted`, `drafted`, `approved` or
+`not needed`. Written by `compile`.
+
 ## Check History
 `2026-11-20 · check 5-7 · 14 findings, 12 fixed, 2 kept as intentional.`
+`polish` and `ripple` log here too.
 ```
 
 ## Writing back

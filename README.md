@@ -18,12 +18,22 @@ by Simone Di Roma (MIT). Several of its editorial skills are adapted here.
 | Command | What it does |
 |---|---|
 | `/rama:brainstorm` | Starting from nothing, or from a seed? RAMA offers a spread of premises, you star, strike and combine until one holds, then it saves the **Concept** file for config to build on. |
-| `/rama:config` | Finds and checks the project files and asks about gaps and contradictions. Builds any missing file by interview, or adapts an old style guide. Writes the **RAMA Log**. |
+| `/rama:config` | Finds and checks the project files and asks about gaps and contradictions. Builds any missing file by interview, or adapts an old style guide. Creates your **Author Rules** if you have none. For book 2 of a series onward, imports the earlier books into a **Series Bible**. Writes the **RAMA Log**. |
+| `/rama:research 5` · `"topic"` | Researches the period, place, trade or objects chapter 5 needs, on the web, before beats. Saves sourced, date-checked facts to the story bible's **Research** section and asks about any conflict with what the bible already says. |
 | `/rama:beats 5` | Story beats for chapter 5, built on the outline **and** on what chapters 1–4 actually established. Surveys you first, then saves to the Beats file. Choose **Approve and compose** to go straight on to compose. |
 | `/rama:compose 5` | Writes chapter 5 from its beats, to the style guide, into its own Claude Doc (*Title - Chapter 5*). Self-checks it, runs `/rama:check 5` on it, then presents the Doc and adds the chapter to the manuscript. |
-| `/rama:turbo 3-5` | Autopilot for chapters 3–5: beats, compose and check in a row. RAMA answers its own questions with its best judgment, logs every call, and stops only for a major question. Each chapter lands in its own `.md` file and the manuscript. |
-| `/rama:check 5` · `5-7` · `all` | Style guide, outline/beats, continuity, timeline, characters, period accuracy, copy, repeated words and rhythm, and craft. Ranked report, then fixes one at a time with your OK. |
-| `/rama:compile` | `.md` + `.docx` (via **manuscript-docx**) + `.epub` (via **manuscript-epub**). Uses the chapter-head and divider glyphs in `glyphs/`, and offers to draw them if they're missing. |
+| `/rama:turbo 3-5` | Autopilot for chapters 3–5: beats, compose and check in a row. RAMA answers its own questions with its best judgment, logs every call, and stops only for a major question. Each chapter lands in its own `.md` file and the manuscript. Add `--polish` to run polish on each chapter after check. |
+| `/rama:check 5` · `5-7` · `all` | Style guide, Author Rules, outline/beats, continuity (including earlier books in a series), timeline, characters, period accuracy (verified against Research), copy, repeated words and rhythm, and craft. Ranked report, then fixes one at a time with your OK. |
+| `/rama:polish 5` · `5-7` · `all` | Runs **linetriage**, then **lineedit** on the chapters that need it (style guide plus Author Rules), hands check's open `verify` items to **fact-check**, and runs **humanizer** for AI tells. Each change with your OK; logged in Check History. |
+| `/rama:compile` | Drafts the front and back matter with you (dedication, epigraph, author's note, historical note, acknowledgments, About the Author), then builds `.md` + `.docx` (via **manuscript-docx**) + `.epub` (via **manuscript-epub**). Uses the chapter-head and divider glyphs in `glyphs/`, and offers to draw them if they're missing. |
+| `/rama:pitch` | One-page synopsis for agents, back-cover blurb, logline and verified comparable titles, in the book's voice. Saved to *Title - Pitch.md*. No query letter. |
+
+### Whole-book tools
+
+| Command | What it does |
+|---|---|
+| `/rama:structure` | Whole-book report, published as an interactive artifact you can share: tension and pacing per chapter, chapter lengths against targets, POV distribution, every Open Thread with its setup and payoff, and scenes that repeat a function. Ends with ranked suggestions; changes nothing without your OK. |
+| `/rama:ripple "change"` | A Decision changed mid-book? Finds every affected place in the beats, manuscript, Continuity Ledger, Open Threads and bible, and proposes fixes one at a time, in check's current/proposed format. Logs the Decision. |
 
 ### Editorial extras (adapted from ghost-writer)
 
@@ -46,14 +56,39 @@ The Shape of the Sea/
 ├── The Shape of the Sea — Concept.md        # written by brainstorm, for a new book
 ├── The Shape of the Sea — Outline.md        # with ## Synopsis, or a separate Synopsis file
 ├── The Shape of the Sea Style Guide.md
-├── The Shape of the Sea — Story Bible.md    # if a series or complex
+├── The Shape of the Sea — Story Bible.md    # if a series or complex; research adds ## Research
 ├── The Shape of the Sea.md                  # the manuscript: every chapter, one file
 ├── The Shape of the Sea — Beats.md          # written by beats
 ├── The Shape of the Sea — RAMA Log.md       # written by config; RAMA's memory
-├── The Shape of the Sea — Check Report.md   # written by check
+├── The Shape of the Sea — Check Report.md   # written by check (and polish)
+├── The Shape of the Sea - Matter.md         # front and back matter, written by compile
+├── The Shape of the Sea - Structure Report.md  # written by structure
+├── The Shape of the Sea - Pitch.md          # written by pitch
+├── The Keeper's Light - Series Bible.md     # book 2 onward, written by config
+├── Author Rules.md                          # your rules for every book (or one folder up)
 ├── glyphs/Chapter_head.png, divider.png     # for compile
 └── build/                                   # compile output
 ```
+
+### Author Rules
+
+`Author Rules.md` holds the rules you want in **every** book: past tense
+unless told otherwise, no filter words (*saw, heard, felt, noticed,
+realized…*), and character names you never want to see. They rank above
+any single book's style guide unless that guide explicitly overrides one.
+config seeds it and interviews you for more; beats, compose, check, turbo,
+polish and character-interview all read it, and check flags breaks under
+`U`. Keep one copy in the folder above your books and every project finds it
+(in claude.ai, add it to each book's Project). Every name RAMA invents is
+logged in the RAMA Log's **Names** list so check can test it.
+
+### Series
+
+For book 2 onward, the RAMA Log's **Series** section records the book's place
+in the series and where the previous book's files are. config imports the
+previous book's Continuity Ledger, open threads, character profiles and
+Author Rules into *Series - Series Bible.md*. beats, compose and check read
+it, and check flags contradictions with earlier books as continuity (`K`).
 
 File names are matched by role, so `Outline.md` works too. The full contract
 (manuscript heading format, paragraph IDs, RAMA Log sections) is in
@@ -88,8 +123,10 @@ download and tells you which Project file to replace.
 ### Companion skills
 
 `/rama:compile` needs the **manuscript-docx** and **manuscript-epub** skills
-installed. `check` can hand claims it can't verify to a **fact-check** skill,
-if you have one.
+installed. `/rama:polish` uses **linetriage**, **lineedit**, **fact-check**
+and **humanizer**, and skips any that aren't installed. `check` can hand
+claims it can't verify to **fact-check** too. `/rama:research` and
+`/rama:pitch` (for comps) need web search.
 
 ## Developing
 
