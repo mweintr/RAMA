@@ -43,9 +43,9 @@ START A BOOK
 
 WRITE EACH CHAPTER
   /rama:beats 5                   Story beats for chapter 5, from the outline and what's written
-  /rama:compose 5                 Draft chapter 5 into its own Claude Doc, run check on it,
-                                  then add it to the manuscript
-  /rama:turbo 3-5 [--polish]      Autopilot: beats, compose and check for chapters 3–5,
+  /rama:compose 5                 Draft chapter 5 into its own Claude Doc, run check and the
+                                  Editor's Desk on it, then add it to the manuscript
+  /rama:turbo 3-5 [--polish]      Autopilot: beats, compose, check and the Editor's Desk for chapters 3–5,
                                   asking only major questions; --polish adds polish
   /rama:freeflow 5                Stuck? Dump everything; RAMA turns it into beats or decisions
   /rama:retune 5                  "This isn't my voice": realign to a rough sample
@@ -54,6 +54,9 @@ CHECK AND REVISE
   /rama:check 5 · 5-7 · all       Style guide, Author Rules, beats, continuity, timeline,
                                   characters, accuracy, copy, repetition and rhythm, craft;
                                   fixes with your OK
+  /rama:editor 5 · 5-7 · beats 5 · rules
+                                  Editor's Desk: story, character, POV, dialogue and line
+                                  notes from an editor's checklist; rules adds Author Rules
   /rama:polish 5 · 5-7 · all      Line triage and line edit, fact-check of verify items,
                                   humanizer pass; each change with your OK
   /rama:ripple "change"           A decision changed: find and fix every place it touches
