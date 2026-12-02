@@ -1,6 +1,6 @@
 ---
 name: compose
-description: Ghost-write one chapter of a RAMA book from its approved beats, following the style guide and the author's Author Rules to the letter. Asks any remaining questions as a survey first, drafts the full chapter into its own Claude Doc, self-checks it, runs /rama:check on it, then presents the Doc and adds the chapter to the manuscript file. Usage /rama:compose 5. Run after /rama:beats 5.
+description: Ghost-write one chapter of a RAMA book from its approved beats, following the style guide and the author's Author Rules to the letter. Asks any remaining questions as a survey first, drafts the full chapter into its own Claude Doc, self-checks it, runs /rama:check and the Editor's Desk (/rama:editor) on it, then presents the Doc and adds the chapter to the manuscript file. Usage /rama:compose 5. Run after /rama:beats 5.
 ---
 
 # RAMA: Compose
@@ -63,7 +63,7 @@ Write the whole chapter in one pass, in the manuscript format from
   scenes, with no break before the first scene.
 - Hit the target length within ±10%.
 - Follow every beat, in order. If the prose needs a beat changed, change it,
-  and report the change in Step 7. Don't drop one silently.
+  and report the change in Step 8. Don't drop one silently.
 
 Prose discipline:
 - **The style guide wins** over your own habits, the outline's wording and
@@ -76,10 +76,10 @@ Prose discipline:
 - Concrete and specific: names, objects, weather, tools and period detail
   from the bible, its Research section and the outline. Never invent a fact
   that contradicts the Ledger or the Series Bible. When you must invent one
-  (a minor name, a distance), log it in Step 8.
+  (a minor name, a distance), log it in Step 9.
 - **Names.** Never invent a name on the Author Rules' banned list, or a
   respelling of one, and never one that clashes with a name in the RAMA Log's
-  Names list or the Series Bible. Log every name you invent in Step 8.
+  Names list or the Series Bible. Log every name you invent in Step 9.
 - End on the image or line the beats give for *Ends on*.
 - Avoid the stock AI tells: not-X-but-Y contrasts, triads by reflex, one-line
   zingers closing paragraphs, staged openers, stacked em dashes, abstract
@@ -133,9 +133,28 @@ check's *Called from compose* section also states:
 If the check skill isn't installed, run its passes yourself from the style
 guide, beats, Ledger and earlier chapters, and say so.
 
-## Step 7: Present and add to the manuscript
+## Step 7: Editor's Desk
 
-Once the check is complete:
+Once check hands back, run **`/rama:editor <n>`** on the draft. Invoke the
+editor skill (`Skill` tool in Claude Code / Cowork: `rama:editor`; in
+claude.ai, the **rama-editor** skill) and follow it in full, with its *Called
+from compose* rules:
+
+- It reads the chapter from the Chapter Doc and skips anything the Check
+  Report just raised.
+- Story findings come first, then line findings, each as a survey, and every
+  change the author approves goes into the Chapter Doc, not the manuscript.
+- A story change too big to make in place stays open, and the note in Step 8
+  lists it with `/rama:integrate` as the way to make it.
+- It writes the Editor Notes and its Check History line, then hands back here
+  with a one-line tally.
+
+If the editor skill isn't installed, say so in one line and go on. Don't run
+its checklist from memory.
+
+## Step 8: Present and add to the manuscript
+
+Once the check and the Editor's Desk are complete:
 
 1. **Present the Chapter Doc.** Open it for the author (or give its link).
    Don't paste the full chapter into chat. Then a short note, no more than
@@ -147,6 +166,7 @@ Once the check is complete:
    Beats changed: 3.2 (Sharp names the boat, not Harold; the POV rule required it)
    New facts: Sharp's skiff is the *Ruth*; the landing is the north cove
    Check: 9 findings, 8 fixed, 1 kept as intentional. Em dashes 3 (quota 3)
+   Editor: 6 findings (story 2, line 4), 5 applied, 1 kept
    Open: none
    ```
 
@@ -165,7 +185,7 @@ revision in the Chapter Doc and the manuscript together, so the two never
 differ, and report only the changed passages in chat. Every revised passage
 must pass the style guide.
 
-## Step 8: Update the log and beats
+## Step 9: Update the log and beats
 
 1. **RAMA Log**:
    - Chapter Status → Draft `✓ <date>`, Words, Last check `<date>`, Doc link.

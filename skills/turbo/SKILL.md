@@ -1,11 +1,12 @@
 ---
 name: turbo
-description: Autopilot for RAMA. Runs beats, compose and check for one chapter or a range, in order, and answers the skills' own survey questions with its best judgment instead of asking. Stops for the author only on a major question, writes each chapter to its own .md file and the manuscript, logs every call it made, and ends with a summary to review. With --polish, also runs polish on each chapter after check. Usage /rama:turbo 5, /rama:turbo 3-5, or /rama:turbo 3-5 --polish.
+description: Autopilot for RAMA. Runs beats, compose, check and the Editor's Desk for one chapter or a range, in order, and answers the skills' own survey questions with its best judgment instead of asking. Stops for the author only on a major question, writes each chapter to its own .md file and the manuscript, logs every call it made, and ends with a summary to review. With --polish, also runs polish on each chapter after check. Usage /rama:turbo 5, /rama:turbo 3-5, or /rama:turbo 3-5 --polish.
 ---
 
 # RAMA: Turbo
 
-Runs the whole chapter cycle (`beats` → `compose` → `check`) on its own, for
+Runs the whole chapter cycle (`beats` → `editor` on the beats → `compose` →
+`check` → `editor` on the chapter) on its own, for
 one chapter or several in a row. The author gets finished, checked chapters
 and a list of every call RAMA made for them.
 
@@ -32,6 +33,7 @@ overrides below. Don't reimplement them from memory.
 | Beats | `Skill` tool: `rama:beats` | the **rama-beats** skill |
 | Compose | `Skill` tool: `rama:compose` | the **rama-compose** skill |
 | Check | `Skill` tool: `rama:check` | the **rama-check** skill |
+| Editor's Desk | `Skill` tool: `rama:editor` | the **rama-editor** skill |
 | Polish (with `--polish`) | `Skill` tool: `rama:polish` | the **rama-polish** skill |
 
 Where turbo and a skill disagree, turbo wins. Where turbo says nothing, the
@@ -86,7 +88,8 @@ can't wait, then carry on.
 Say right away: `Turbo: Chapters <range>. Checking the project…`
 
 Read the RAMA Log, the outline and `Author Rules.md` (if present), and scan
-the manuscript and Beats file headings. With `--polish`, check which of
+the manuscript and Beats file headings. Check that the editor skill is
+installed; if it isn't, say so in one line and run without its two stages. With `--polish`, check which of
 polish's companion skills are installed (linetriage, lineedit, fact-check,
 humanizer) and say in one line which are missing; polish skips those. Then look across the **whole range** for major questions before
 writing anything:
@@ -112,8 +115,10 @@ along:
 
 ```
 Ch 3 · beats ✓ (4 scenes, 3 calls made)
+Ch 3 · editor on beats ✓ (3 findings, 2 beat edits)
 Ch 3 · draft ✓ (3,580 words)
 Ch 3 · check ✓ (11 findings, 10 fixed, 1 left open)
+Ch 3 · editor ✓ (7 findings: story 2, line 5 · 6 applied, 1 left open)
 Ch 3 · saved to the manuscript
 ```
 
@@ -124,6 +129,17 @@ Run the beats skill with these overrides:
 - Skip its review step's survey (Step 5). The beats are approved as written.
   Save them as the skill says.
 - Don't show the beats in chat.
+
+### Editor's Desk on the beats
+
+Run the editor skill in its *Beats mode* (`/rama:editor beats <n>`) on the
+beats just saved, with these overrides:
+- Decide each proposed beat edit yourself with the judgment rule. Apply it
+  when it makes the scene change something, sharpens a want, or fixes an edge
+  without touching the outline. Log each applied edit as a `(turbo)` Decision.
+- A beat edit that would change an outline promise or a Decision is a major
+  question only if it changes later chapters; otherwise leave it **open** for
+  the summary and keep the beat as it was.
 
 ### Compose
 
@@ -149,9 +165,23 @@ with these overrides:
 - Leave a finding **open** when fixing it would change the plot or contradict
   a Decision. Those go to the author in the final summary, not mid-run.
 
-### Polish (only with `--polish`)
+### Editor's Desk on the chapter
 
-After check, run the polish skill on the chapter, working on the chapter
+Compose runs the editor skill at its Step 7, after check. Run it with the
+editor's *Called from compose* rules, reading from and changing the chapter
+`.md` file instead of a Doc, and with these overrides:
+- Decide each **line finding** as check's fixes are decided: apply the
+  proposed text when it's clearly right and passes the Author Rules and the
+  style guide; take the version that changes least.
+- Decide each **story finding** with the judgment rule. Apply a direction only
+  when it's small (a line of motivation, a trimmed front edge, a new last
+  line) and keeps the beats' events and the outline intact. Anything larger,
+  or anything that changes what happens, stays **open** for the summary.
+- Mark a finding **kept** only when a Decision or the style guide makes it so.
+
+
+
+After the Editor's Desk, run the polish skill on the chapter, working on the chapter
 `.md` file as check does, with these overrides:
 - Skip its scope survey. Line-edit the chapter if linetriage says it needs
   one; otherwise go straight to fact-check and humanizer.
@@ -167,7 +197,7 @@ After check, run the polish skill on the chapter, working on the chapter
 
 ### Save
 
-Then finish as compose's Steps 7 and 8 do, with these overrides:
+Then finish as compose's Steps 8 and 9 do, with these overrides:
 - Insert the chapter, exactly as it stands in the chapter `.md` file, into the
   manuscript in outline order. Keep the chapter file too.
 - Skip compose's *Done / Revise / Retune* survey.
@@ -175,7 +205,7 @@ Then finish as compose's Steps 7 and 8 do, with these overrides:
   where compose would record the Doc link.
 
 In a read-only claude.ai Project, write the updated manuscript, RAMA Log,
-Beats file and Check Report to outputs after **each** chapter, so nothing is
+Beats file, Check Report and Editor Notes to outputs after **each** chapter, so nothing is
 lost if the run stops partway.
 
 ## Step 3: Summary
@@ -184,11 +214,11 @@ When the range is done (or the run stops), show:
 
 ```
 TURBO · Chapters 3–5 · done
-| Ch | Words (target) | Beats changed | Check: fixed / open | Polish: applied / open | Calls made |
-|---|---|---|---|---|---|
-| 3 | 3,580 (3,600) | 1 | 10 / 1 | 15 / 1 | 3 |
-| 4 | 3,710 (3,600) | 0 | 7 / 0 | 6 / 0 | 2 |
-| 5 | 3,450 (3,600) | 2 | 12 / 0 | 11 / 0 | 4 |
+| Ch | Words (target) | Beats changed | Check: fixed / open | Editor: applied / open | Polish: applied / open | Calls made |
+|---|---|---|---|---|---|---|
+| 3 | 3,580 (3,600) | 1 | 10 / 1 | 6 / 1 | 15 / 1 | 3 |
+| 4 | 3,710 (3,600) | 0 | 7 / 0 | 4 / 0 | 6 / 0 | 2 |
+| 5 | 3,450 (3,600) | 2 | 12 / 0 | 8 / 1 | 11 / 0 | 4 |
 Book total: 18,900 / 89,000
 
 Calls to review (from the RAMA Log's Decisions):
@@ -197,15 +227,16 @@ Calls to review (from the RAMA Log's Decisions):
 
 Left open:
 - K2 · 3.18 · the ferry fare; fixing it changes the ch 7 payoff.
+- E-S2 · 5.1–5.9 · scene 5a changes nothing; directions in the Editor Notes (`/rama:integrate 5`).
 ```
 
 Drop the Polish column when the run had no `--polish`. List every `(turbo)`
-Decision from this run, one line each, then every open finding and open
-polish item. Name the files that changed, in one line.
+Decision from this run, one line each, then every open finding (check and
+editor) and open polish item. Name the files that changed, in one line.
 
 Finish with:
 
-> Turbo complete: Chapters <range> drafted, checked and in the manuscript ([W] words). Review the calls above; overturn any with a word and I'll revise. Next: `/rama:turbo <n+1>…`, or `/rama:beats <n+1>` to steer the next one yourself.
+> Turbo complete: Chapters <range> drafted, checked, edited and in the manuscript ([W] words). Review the calls above; overturn any with a word and I'll revise. Next: `/rama:turbo <n+1>…`, or `/rama:beats <n+1>` to steer the next one yourself.
 
 ## Notes
 

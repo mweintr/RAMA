@@ -45,6 +45,7 @@ answer in the RAMA Log.
 | Research | `## Research` section in the story bible | created by research | Sourced, dated facts about the period, place, trades and objects the book needs. Entry IDs `R1`, `R2`…. See *Research* below. |
 | Series Bible | `<Series> - Series Bible.md` | book 2 onward, created by config | What earlier books in the series established: characters, continuity, threads carried forward, Author Rules. See *Series* below. |
 | Matter | `<Title> - Matter.md` | created by compile | Front and back matter (dedication, epigraph, author's note, historical note, acknowledgments, About the Author). Kept out of the manuscript so chapter numbering never shifts; compile sets it into the .docx and .epub. |
+| Editor Notes | `<Title> - Editor Notes.md` | created by editor | The Editor's Desk findings (story and line), its scene list worksheets, and a *Kept on purpose* list later runs respect. compose and turbo write it on every new chapter. |
 | Structure Report | `<Title> - Structure Report.md` | created by structure | Whole-book report; the interactive version is published as an artifact. |
 | Pitch | `<Title> - Pitch.md` | created by pitch | Synopsis for agents, back-cover blurb, logline, comparable titles. |
 
@@ -269,7 +270,7 @@ Kept in `<Title> - Matter.md`. Status is `wanted`, `drafted`, `approved` or
 
 ## Check History
 `2026-11-20 · check 5-7 · 14 findings, 12 fixed, 2 kept as intentional.`
-`polish` and `ripple` log here too.
+`editor`, `polish` and `ripple` log here too.
 ```
 
 ## Writing back

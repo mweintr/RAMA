@@ -21,9 +21,10 @@ by Simone Di Roma (MIT). Several of its editorial skills are adapted here.
 | `/rama:config` | Finds and checks the project files and asks about gaps and contradictions. Builds any missing file by interview, or adapts an old style guide. Creates your **Author Rules** if you have none. For book 2 of a series onward, imports the earlier books into a **Series Bible**. Writes the **RAMA Log**. |
 | `/rama:research 5` · `"topic"` | Researches the period, place, trade or objects chapter 5 needs, on the web, before beats. Saves sourced, date-checked facts to the story bible's **Research** section and asks about any conflict with what the bible already says. |
 | `/rama:beats 5` | Story beats for chapter 5, built on the outline **and** on what chapters 1–4 actually established. Surveys you first, then saves to the Beats file. Choose **Approve and compose** to go straight on to compose. |
-| `/rama:compose 5` | Writes chapter 5 from its beats, to the style guide, into its own Claude Doc (*Title - Chapter 5*). Self-checks it, runs `/rama:check 5` on it, then presents the Doc and adds the chapter to the manuscript. |
-| `/rama:turbo 3-5` | Autopilot for chapters 3–5: beats, compose and check in a row. RAMA answers its own questions with its best judgment, logs every call, and stops only for a major question. Each chapter lands in its own `.md` file and the manuscript. Add `--polish` to run polish on each chapter after check. |
+| `/rama:compose 5` | Writes chapter 5 from its beats, to the style guide, into its own Claude Doc (*Title - Chapter 5*). Self-checks it, runs `/rama:check 5` and the Editor's Desk (`/rama:editor 5`) on it, then presents the Doc and adds the chapter to the manuscript. |
+| `/rama:turbo 3-5` | Autopilot for chapters 3–5: beats, the Editor's Desk on the beats, compose, check and the Editor's Desk on the chapter, in a row. RAMA answers its own questions with its best judgment, logs every call, and stops only for a major question. Each chapter lands in its own `.md` file and the manuscript. Add `--polish` to run polish on each chapter after the Editor's Desk. |
 | `/rama:check 5` · `5-7` · `all` | Style guide, Author Rules, outline/beats, continuity (including earlier books in a series), timeline, characters, period accuracy (verified against Research), copy, repeated words and rhythm, and craft. Ranked report, then fixes one at a time with your OK. |
+| `/rama:editor 5` · `5-7` · `beats 5` · `rules` | The **Editor's Desk**: a developmental-plus-line editor's read, from a checklist distilled from the Golden Editorial YouTube channel. Story first (scene edges, scenes that change nothing, motivation, passive protagonist, backstory dumps, chapter endings), then character and POV, dialogue punctuation and craft, and the line notes check doesn't cover. Optional romance, omniscient and leading-women modules. compose and turbo run it on every new chapter; `beats 5` reads a beat list before compose; `rules` turns checklist items into Author Rules. Writes *Title - Editor Notes.md*. |
 | `/rama:polish 5` · `5-7` · `all` | Runs **linetriage**, then **lineedit** on the chapters that need it (style guide plus Author Rules), hands check's open `verify` items to **fact-check**, and runs **humanizer** for AI tells. Each change with your OK; logged in Check History. |
 | `/rama:compile` | Drafts the front and back matter with you (dedication, epigraph, author's note, historical note, acknowledgments, About the Author), then builds `.md` + `.docx` (via **manuscript-docx**) + `.epub` (via **manuscript-epub**). Uses the chapter-head and divider glyphs in `glyphs/`, and offers to draw them if they're missing. |
 | `/rama:pitch` | One-page synopsis for agents, back-cover blurb, logline and verified comparable titles, in the book's voice. Saved to *Title - Pitch.md*. No query letter. |
@@ -61,6 +62,7 @@ The Shape of the Sea/
 ├── The Shape of the Sea — Beats.md          # written by beats
 ├── The Shape of the Sea — RAMA Log.md       # written by config; RAMA's memory
 ├── The Shape of the Sea — Check Report.md   # written by check (and polish)
+├── The Shape of the Sea - Editor Notes.md   # written by editor
 ├── The Shape of the Sea - Matter.md         # front and back matter, written by compile
 ├── The Shape of the Sea - Structure Report.md  # written by structure
 ├── The Shape of the Sea - Pitch.md          # written by pitch
@@ -76,7 +78,8 @@ The Shape of the Sea/
 unless told otherwise, no filter words (*saw, heard, felt, noticed,
 realized…*), and character names you never want to see. They rank above
 any single book's style guide unless that guide explicitly overrides one.
-config seeds it and interviews you for more; beats, compose, check, turbo,
+config seeds it and interviews you for more, and `/rama:editor rules` can add
+rules from its checklist; beats, compose, check, turbo,
 polish and character-interview all read it, and check flags breaks under
 `U`. Keep one copy in the folder above your books and every project finds it
 (in claude.ai, add it to each book's Project). Every name RAMA invents is
