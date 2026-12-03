@@ -1,5 +1,7 @@
 # Sources
 
+## Golden Editorial
+
 Golden Editorial on YouTube (https://www.youtube.com/@GoldenEditorial),
 developmental and line editor Allison. Seventeen craft videos watched and
 transcribed on 2026-12-01; the checklist paraphrases them. Four business-side
@@ -25,3 +27,17 @@ feedback step) were left out as outside RAMA's scope.
 | [Your Editor Can Always Tell](https://www.youtube.com/watch?v=EglMLJYGInU) | pass order (structure, line, read-aloud), L1, L13 |
 | [5 Years of Editing and I Write the Same Notes Every Time](https://www.youtube.com/watch?v=BdjrOAE1RVE) | nonfiction openings; not used (RAMA books are fiction) |
 | [5 Years as an Editor Taught Me This](https://www.youtube.com/watch?v=kYrW-FfGWD8) | editing stages; the "name three problems" readiness test in SKILL.md |
+
+## Alyssa Matesic
+
+Alyssa Matesic on YouTube, developmental editor, formerly at a literary
+agency and a Penguin Random House imprint. The author reviewed all 31 videos
+in her craft playlist and chose the items to adopt; the checklist marks them
+(AM) and paraphrases them. Candidates not yet adopted hold the gaps V5 and
+X9–X11.
+
+Items adopted: S11–S13, E1–E10, C10, V6–V8, L14–L21, D8, X12, and
+amendments to L1 (adjective pairs) and L4 (more stock phrases).
+
+*To be added: the video table (title, link, checklist items) and which
+videos each item above came from.*

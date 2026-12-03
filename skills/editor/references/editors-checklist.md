@@ -1,9 +1,12 @@
 # The Editor's Checklist
 
 Distilled from 17 craft videos on the Golden Editorial YouTube channel
-(developmental and line editor Allison, founder of Golden Editorial). See
-`sources.md` for the videos each item came from. The wording and the
-examples here are paraphrased for RAMA. They are not quotes.
+(developmental and line editor Allison, founder of Golden Editorial), with
+additions from 31 videos on Alyssa Matesic's channel (developmental editor,
+formerly at a literary agency and a Penguin Random House imprint), marked
+(AM). See `sources.md` for the videos each item came from. The wording and
+the examples here are paraphrased for RAMA. They are not quotes. Gaps in the
+numbering (V5, X9–X11) are held for candidates not yet adopted.
 
 ## How to use this list
 
@@ -30,7 +33,20 @@ breaks? If nothing breaks, cut. If something breaks, it is structure, not a
 darling.
 
 IDs: the group letter plus a number (`S3`, `D1`). Findings cite them as
-`E-S3`, `E-D1` so they never collide with check's IDs.
+`E-S3`, `E-D1` so they never collide with check's IDs. The Endings group
+is `E` too, so its findings read `E-E1`, `E-E8`.
+
+**Settled conflicts.** Where two items pull against each other, this is how
+they were settled. Apply them; don't raise the conflict with the author.
+
+- **E1 against R8.** E1 targets the inventory of perfect outcomes, not the
+  romance HEA or HFN itself. Keep the ending; cut the inventory.
+- **E9 against series books.** A Decision in the RAMA Log that records a
+  planned series overrides E9.
+- **L21 against S4 and O5.** The rule is timing (lean at urgent beats,
+  texture in the quiet ones), not less setting overall.
+- **V6 and L14 against omniscient books.** The M module governs there: an
+  omniscient narrator may comment and foreshadow (M2, M3).
 
 ---
 
@@ -125,6 +141,40 @@ given: a day-long drive done by dinner, two pages of talk in a thirty-second
 elevator ride, a child still in kindergarten eighteen months later.
 `rama-check`'s Timeline pass owns dates; this item is for durations. Time
 dialogue read aloud against the event it happens during.
+
+**S11 · The stakes sentence.** (AM) "She is trying to ___, and if she
+doesn't, ___." Then three questions: what does she lose if she fails, what
+does she gain if she succeeds, and why does it matter to her *right now*? A
+routine job only matters once the reason is on the page (the PI's client
+works with his ex-wife), not just in the author's head (see S7).
+
+**S12 · The central question.** (AM) One question hangs over the whole book
+(will she get in? who killed him? will they end up together?), and in a book
+with several POVs or storylines it is what unites them.
+- *If it's missing:* find the moment of biggest emotional payoff and work
+  back to the question it answers.
+- Often the question is in the draft but buried; bring it up by having the
+  protagonist think about it or talk about it.
+- *Scene test:* does this scene move us toward the answer?
+
+**S13 · Dead time.** (AM) A sentence that skips weeks or months in which
+nothing happens: "The next month passed in a blur." "Two weeks later there
+were still no new developments." "For the next six months, life was great."
+Every such jump lets the tension go slack, and the reader with it.
+- *Find:* search for these patterns:
+  `(days|weeks|months|years) (passed|went by|later)`,
+  `passed (by )?in a blur`,
+  `for the next (few |several |\w+ )?(days|weeks|months|years)`,
+  `no (new )?developments`, `nothing (much )?(happened|changed)`. Most hits
+  are ordinary time markers; flag the ones where the gap is empty.
+- *Fix:* condense the timeline (does the investigation need a month, or
+  could the clue turn up the next day?), or use the gap to move a subplot
+  along.
+- *Keep when:* the emptiness is the point (a stretch of grief or waiting the
+  book wants the reader to feel), or the gap is a scene break the outline
+  requires.
+- S10 owns whether the durations are possible; this item asks whether they
+  are full.
 
 ## O · Opening chapter (run when chapter 1 is in scope)
 
@@ -225,6 +275,64 @@ away what she counted on).
 makes it harder; the character ends somewhere different; a question still
 hangs, new or old. If you can fill those four in for a chapter, it pulls.
 
+## E · Endings (run when the last chapters are in scope, or on the outline's final act)
+
+From Alyssa Matesic's channel (AM). The ending is what readers remember and
+review. Genre promises come first: a romance owes its HEA or HFN (R8), a
+mystery owes its answer. A Decision in the RAMA Log overrides any item here.
+
+**E1 · The bow-tie ending.** Everyone engaged, pregnant, promoted, thriving
+ten years on; nowhere left to go. The endings that land hardest keep one
+acknowledged challenge on the horizon that we trust the character to meet.
+- *Fix:* resolve the protagonist's main problems and stop.
+- *Keep when:* the genre promises a happy ending (R8); keep the ending, cut
+  the inventory.
+
+**E2 · The unearned twist.** A last-act twist with no breadcrumbs reads as a
+betrayal.
+- *Test:* surprising but inevitable in hindsight, and it deepens what the
+  book means instead of cancelling it.
+- *Check:* list the clues for the twist and the chapter each sits in. None
+  in the first half is the flag.
+
+**E3 · The abrupt ending.** Climax, then the last page. Give at least one
+scene of aftermath: loose ends tied, and what is different now about the
+protagonist. Close on the feeling the book has been building toward, in the
+book's own tone.
+
+**E4 · The ending that won't end.** Chapters after the payoff with nothing
+new happening; a tour of where every minor character landed. *Test:* what
+does this post-climax chapter change? Nothing means cut.
+
+**E5 · The update epilogue.** "Ten years later" that re-explains what the
+book already settled. *Keep when:* it adds something new and essential,
+something that reframes the story.
+
+**E6 · Spelling out the meaning.** The last pages state the theme outright
+("he had to sacrifice himself for the good of the world"). If the groundwork
+is laid, allude and trust the reader.
+
+**E7 · Obvious, or ambiguous against the promise.** A mystery whose culprit
+is the one we suspected at page fifty; an open ending in a genre that
+promised an answer. In romance the outcome is fixed, so the *how* must stay
+uncertain. Ambiguity works when it serves the theme and everything else is
+resolved.
+
+**E8 · Loose threads.** Every secondary conflict (the midbook fight with a
+friend, the estranged mother) is acknowledged or resolved somehow by the
+end. Every strained relationship has its reason on the page at some point,
+both sides' view, and a trajectory: reconciliation or acceptance.
+- *Check:* list each open conflict and the chapter that closes it.
+
+**E9 · The sequel tease.** A new character or a new problem in the last
+pages pointing at book two. The book should stand alone, with the
+characters in a stable place; the tease scene can open the sequel instead.
+*Keep when:* the RAMA Log records a planned series that calls for it.
+
+**E10 · Snowball reveals.** Three revelations in one sweep at the climax
+(they're related; they're siblings; they're twins). Space them, and let the
+characters react to each before the next lands.
+
 ## C · Character on the page: reveal, don't describe
 
 **C1 · Labels.** "Stubborn", "guarded", "loyal", "calm and rational" in
@@ -275,6 +383,24 @@ they'd never use, what they call the people they love, what they do with a
 question they don't want to answer, whether they ask or state, contractions,
 whether discomfort makes them shorter or longer.
 
+**C10 · Objective versus wound.** (AM) "She wants to feel loved again" is a
+wound, not an objective (C2 covers the wound and the lie). The wound points
+backward: internal, in the past, and it may never heal. The objective points
+forward: external, concrete, in the present, and on the last page the reader
+can say whether she got it. The five-sentence test:
+
+1. Before page one, ___ happened.
+2. Because of that, she falsely believes ___.
+3. Now she's trying to ___. (No "feel". It must pass the yes-or-no test.)
+4. It matters so much because ___. (Specific to her, not "she needs
+   money".)
+5. To get it, she'll have to ___.
+
+Each scene then reads as a step toward the objective or away from it.
+*Example:* a divorced woman who walks the lake for fifty pages with nothing
+to pursue becomes a woman reopening her late grandmother's inn because she
+has lost her income and her home.
+
 ## V · Point of view
 
 **V1 · Head hopping.** Two characters' private thoughts in one scene with no
@@ -298,6 +424,26 @@ Rules U2 owns filter words where it exists).
 wouldn't use or at moments she wouldn't notice it (see W1). Any such
 description is a POV break: someone outside the character is looking.
 
+**V6 · Narrator commentary in close POV.** (AM) An evaluative word with no
+owner: "Shockingly, he shut the car door." Who finds it shocking? Move the
+feeling to the POV character ("Megan was equal parts shocked and relieved").
+- *Find:* a sentence opening on *Shockingly, Surprisingly, Unfortunately,
+  Luckily, Thankfully, Strangely, Oddly, Sadly, Ironically, Predictably,
+  Naturally, Of course, Inevitably*.
+- *Keep when:* the word is plainly her own thought in her own voice, or the
+  book is omniscient (see M).
+
+**V7 · Naming strangers.** (AM) The narration names someone the POV
+character doesn't know yet ("Tim tried the passenger door"). Use "the man"
+until she learns the name. *Check:* the first appearance of each name in a
+chapter. Does the POV character know it yet?
+
+**V8 · Direct thought in the wrong person.** (AM) Italic thought is the
+character talking to herself, so it's first person: *Is he trying to
+threaten us?*, not *them*. *Find:* italic spans containing *she*, *he*,
+*they* or *their*. Remembered speech in italics (D7) will turn up too; check
+each hit.
+
 ## L · Line level
 
 Run only what `rama-check` and `rama-polish` don't already cover for this
@@ -310,7 +456,9 @@ her head, shrugged his shoulders, whispered quietly, kneeled down, leaned in
 close, muttered under his breath, smirked slightly, higher and up and above
 in one line. *Find:* search *her head*, *his head*, *shoulders*, *quietly*,
 *down*, *up*. *Judgment:* "sat down" and "stood up" read fine one at a
-time; the case for trimming is the cumulative effect.
+time; the case for trimming is the cumulative effect. Adjective pairs count
+too (AM): a dark pitch-black sky (*night sky* does both jobs), tiny little,
+freezing cold.
 
 **L2 · Crutch words.** The author's personal tics, words and gestures (just,
 really, actually, suddenly, honestly, a smirk in every scene). *Find:* a
@@ -327,10 +475,11 @@ Change the second, usually.
 
 **L4 · Stock phrases.** Pre-written descriptions that slide past the reader
 at exactly the big emotional moments: a breath she didn't know she was
-holding, a shiver down her spine, heart pounding in his chest. *Test:* if
-someone can finish the phrase from its first half, it's stock. *Fix:* what
-does *this* body do in *this* moment (she sits on the bottom step and stays
-there)?
+holding, a shiver down her spine, heart pounding in his chest, a smile that
+didn't reach her eyes, padding down the hall, air thick with tension,
+clenched fists (AM). *Test:* if someone can finish the phrase from its first
+half, it's stock. *Fix:* what does *this* body do in *this* moment (she sits
+on the bottom step and stays there)?
 
 **L5 · Filler.** "Started to", "began to" (keep only when the action is
 interrupted), "there was a … that", "in order to", optional "that". Never a
@@ -384,6 +533,63 @@ signal, a translated whistle, texts), chapter heads as headings, indents
 set by paragraph style not tabs. `rama-compile` handles most of this; flag
 inconsistency in the manuscript text itself.
 
+**L14 · Heavy-handed foreshadowing.** (AM) "Little did she know that tomorrow
+would change her life forever." A wink at the reader, usually at a scene or
+chapter end. When the event is a scene or two away, cut it: "She was
+blissful when she went to bed that night" already makes the reader uneasy.
+M3 covers the same tic in omniscient books; this one applies to every POV.
+- *Find:* *little did*, *had she known*, *would later learn*, *changed her
+  life forever*, *nothing would ever be the same*.
+- *Keep when:* the style guide allows a retrospective narrator and the line
+  earns its dread.
+
+**L15 · Dangling modifiers.** (AM) "Sweating profusely, the run home took
+longer than Mark expected." The opening phrase belongs to the first noun
+after the comma, and a run can't sweat.
+- *Find:* a sentence opening on an -ing or -ed phrase, then a comma and
+  *the*, *a*, *its*, *this*.
+- *Fix:* put the doer right after the comma (Sweating, Mark ran home…).
+- L10 covers the impossible-simultaneity version.
+
+**L16 · An "it" with two referents.** (AM) "Claire was worried about the
+results and excited about the date. It kept her awake." Which one? Name it
+("The mix of the two kept her awake"). *Find:* a sentence opening on *It*,
+*This* or *That* plus a verb of effect (made, kept, left, meant).
+
+**L17 · Melodrama punctuation.** (AM) `?!`, `!!`, ALL-CAPS shouting and
+ellipses stacked at the dramatic moments. The scene already carries the
+drama; most exclamation marks become periods, and one stays where it's
+earned.
+- *Find:* count a chapter's exclamation marks: a high count is the flag,
+  not any single one.
+- *Keep:* the style guide's dialogue conventions, and an ellipsis for a
+  voice trailing off.
+
+**L18 · Stacked imagery.** (AM) Three images for one pair of eyes (forest,
+emeralds, a disco ball), or two similes back to back that pull the reader
+two ways (as dark as the ocean's depths… like a thousand tiny dancers). Keep
+the freshest one. Similes drag redundant adverbs in with them (swayed gently
+like a delicate waltz).
+- *Find:* two of *like a*, *as X as*, *as if* in one paragraph.
+- Cliché similes (eyes twinkling like stars, tears like a river) belong to
+  L4.
+
+**L19 · Thesaurus prose.** (AM) "Commenced an expedited traipse down the
+convoluted thoroughfare" means walked quickly down the crowded street.
+King's rule: use the first word that comes, if it's appropriate and
+colorful. *Keep:* a character whose voice is ornate on purpose.
+
+**L20 · Over-choreography.** (AM) The counterweight to the white room (S4):
+an action beat after every line of dialogue (toes in the sand, they kept
+walking, she shifted her grip). Keep the beat that carries the relationship
+or the tension (his thumb across hers); cut what the reader would assume.
+
+**L21 · Detail at the wrong moment.** (AM) The worn lifeguard chair and the
+sandcastle while she's panicking; every character's full outfit on entry;
+every title on the shelf. *Test:* does this detail matter to what happens,
+or to who she is? *Careful:* this pulls against S4 and O5. The rule is
+timing: lean at urgent beats, texture in the quiet ones.
+
 ## D · Dialogue punctuation
 
 **D1 · Comma before an action.** `"I'm ready," she smiled.` You can't smile
@@ -424,6 +630,12 @@ Remembered speech: pick one convention (Golden Editorial's house style uses
 italics *and* quotation marks), record it in the style guide, use it every
 time. *Find:* search *thought* and *wondered* after a closing quote.
 
+**D8 · One speaker, several paragraphs.** (AM) When one character's speech
+runs over more than one paragraph, leave the closing quotation mark off
+every paragraph but the last, and open each new paragraph with a quotation
+mark. Two closed-quote paragraphs in a row read as two speakers. Most
+speeches fit in one paragraph anyway.
+
 ## X · Dialogue craft
 
 **X1 · Said and asked.** Fancy tags (exclaimed, retorted, interjected,
@@ -463,6 +675,12 @@ exchange, and why won't they say it? Pressure behind every line, same plot.
 
 **X8 · Listen to it.** Text-to-speech catches names (the robot voice makes
 you flinch), rhythm (two speakers at one sentence length), and adverbs.
+
+**X12 · Speaker first.** (AM) The first sentence after a line of dialogue
+tells the reader who spoke it. "'I thought he told you.' Joey looked
+concerned. Kelsey's eyes widened." reads as Joey's line. Put the speaker
+first (Kelsey's eyes widened), then the listener's reaction. D3 is one
+character per paragraph; this is the order inside it.
 
 ## R · Romance module (run when the book is romance or has a central romance)
 
@@ -588,3 +806,6 @@ For `beats` and `compose`, if the author adds these to Author Rules (see
 - Reveal character under pressure; one specific contradiction; no labels.
 - Said and asked; new speaker, new paragraph; actions get periods.
 - Show what matters most, show briefly by default, tell to move on.
+- Stakes in one sentence: she's trying to ___, and if she doesn't, ___. A
+  want she can win or lose, not a feeling.
+- Endings: resolve the main problem, show what changed, then stop.
