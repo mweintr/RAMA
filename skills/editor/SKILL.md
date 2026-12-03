@@ -1,6 +1,6 @@
 ---
 name: editor
-description: The Editor's Desk for RAMA books. Reads a chapter the way a working developmental and line editor does, from a checklist distilled from the Golden Editorial and Alyssa Matesic YouTube channels. Story first (scene edges, scenes that change nothing, stakes, motivation, passive protagonist, backstory dumps, dead time, chapter endings, chapter one, and the book's ending when the final act is in scope), then character and POV, dialogue punctuation and craft, and the line notes check doesn't cover. Optional romance, omniscient and leading-women modules. compose runs it on every new chapter after check; turbo also runs it on the beats. Can run on beats before compose, and can turn the checklist into Author Rules that beats, compose, check and polish enforce. Applies each change only with the author's OK. Usage /rama:editor 5, /rama:editor 5-7 --only dialogue, /rama:editor 24-26 --only endings, /rama:editor beats 5, /rama:editor rules.
+description: The Editor's Desk for RAMA books. Reads a chapter the way a working developmental and line editor does, from a checklist distilled from the Golden Editorial and Alyssa Matesic YouTube channels. Story first (scene edges, scenes that change nothing, stakes, motivation, passive protagonist, backstory dumps and info dumps, dead time, overused twists, missing reactions, chapter endings, chapter one, and the book's ending when the final act is in scope), then character and POV, dialogue punctuation and craft, and the line notes check doesn't cover. Optional romance, omniscient and leading-women modules. compose runs it on every new chapter after check; turbo also runs it on the beats. Can run on beats before compose, and can turn the checklist into Author Rules that beats, compose, check and polish enforce. Applies each change only with the author's OK. Usage /rama:editor 5, /rama:editor 5-7 --only dialogue, /rama:editor 24-26 --only endings, /rama:editor beats 5, /rama:editor rules.
 ---
 
 # RAMA: Editor's Desk
@@ -37,7 +37,7 @@ the manuscript.
 - `/rama:editor 5`, `/rama:editor 5-7`, `/rama:editor all`: the chapters in
   the manuscript.
 - `--only <groups>`: any of `scene` (S), `opening` (O), `pull` (P),
-  `endings` (E), `character` (C), `pov` (V), `dialogue` (D and X), `line`
+  `endings` (E), `twists` (T), `exposition` (N), `character` (C), `pov` (V), `dialogue` (D and X), `line`
   (L), `romance` (R), `omniscient` (M), `women` (W). Naming a conditional
   group runs it even when its condition isn't met (`--only endings` on
   chapters before the final act, `--only opening` on chapter 2); say so in
@@ -106,7 +106,7 @@ Then decide which groups run:
 
 | Group | Runs when |
 |---|---|
-| S scene, P pull, C character, V POV, D dialogue punctuation, X dialogue craft, L line | always (unless `--only`) |
+| S scene, P pull, T twists, N exposition, C character, V POV, D dialogue punctuation, X dialogue craft, L line | always (unless `--only`) |
 | O opening | chapter 1 is in scope |
 | E endings | the book's last chapters are in scope: the outline's final act (the climax onward, through any epilogue). If the outline doesn't mark acts, the climax chapter and every chapter after it. In beats mode, a chapter in the outline's final act. |
 | R romance | the outline, synopsis or style guide puts a romance at the center (main plot or a central subplot) |
@@ -124,10 +124,11 @@ Style guide overrides: long paragraphs in the sermon scenes (guide §IV)
 
 ## Step 2: Read like an editor
 
-Work the groups in this order: **S, O, P, E, C, V, R/M/W, then X, D, L.**
-Endings are story-level, so E runs with S and P, before anything at the
-line. For each item in the checklist, do what its *Find* or *Check* line
-says. Where a check is mechanical, measure instead of guessing:
+Work the groups in this order: **S, O, P, E, T, N, C, V, R/M/W, then X, D,
+L.** Endings, twists and exposition are story-level, so E, T and N run with
+S and P, before anything at the line. For each item in the checklist, do
+what its *Find* or *Check* line says. Where a check is mechanical, measure
+instead of guessing:
 
 - Search the chapter text for the patterns the checklist names (`," she`,
   `." He`, `ly `, *seemed*, *started to*, *as you know*, *mirror*, *little
@@ -138,6 +139,8 @@ says. Where a check is mechanical, measure instead of guessing:
 - For S8 and W5, write the decision list and the want sentences.
 - For C10, write the five sentences for the protagonist. A blank, or a
   "feel" in sentence 3, is a finding.
+- For T4, list every twist in scope beside the five overused ones; for N6,
+  list each revelation with the line that follows it.
 - For E2 and E8, list the twist's clues and the open conflicts, each with its
   chapter.
 - For R2, list the attraction moments with their letters.
@@ -161,7 +164,7 @@ when the chapter departs from it. The pairs:
 | R8, E3 | B16 beat-sheet map (romance) |
 | E group | B17 the ending against the opening |
 | V1, M1 | B23 POV choice |
-| E2 | B26 reveal order and twists |
+| E2, T4, T5 | B26 reveal order and twists |
 | S12, P1, P6 | B27 suspense ledger |
 | E9 | B30 series or standalone |
 
@@ -175,7 +178,7 @@ and quote the shortest span that shows it.
 
 ### Two kinds of finding
 
-- **Story findings** (S, O, P, E, C, R, M, W, and X7): the fix changes what
+- **Story findings** (S, O, P, E, T, N, C, R, M, W, and X7): the fix changes what
   happens, when, or why. These don't get a find/replace. They get a short
   diagnosis, what breaks if left, and two or three concrete directions drawn
   from the book.
@@ -284,7 +287,7 @@ If the same pattern turned up in two or more chapters, add one line offering
 ## Beats mode
 
 `/rama:editor beats 5` runs only the groups that work on a plan: S1–S3,
-S5–S9, S11–S13, P2, P6–P7, C2–C5, C7 and C10, O1–O9 for chapter 1, and
+S5–S9, S11–S13, P2, P6–P7, T4–T5, C2–C5, C7 and C10, O1–O9 for chapter 1, and
 E1–E10 for a chapter in the outline's final act (plus R, M or W as they
 apply). Read the beats for the chapter and the chapters before it, the outline
 entry and the theme. For E, also read the outline's whole final act and the

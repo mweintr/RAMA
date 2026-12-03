@@ -6,7 +6,8 @@ additions from 31 videos on Alyssa Matesic's channel (developmental editor,
 formerly at a literary agency and a Penguin Random House imprint), marked
 (AM). See `sources.md` for the videos each item came from. The wording and
 the examples here are paraphrased for RAMA. They are not quotes. Gaps in the
-numbering (V5, X9–X11) are held for candidates not yet adopted.
+numbering (V5, X9–X11, T1–T3, N2–N5, N7–N9) are held for candidates not yet
+adopted.
 
 ## How to use this list
 
@@ -332,6 +333,59 @@ characters in a stable place; the tease scene can open the sequel instead.
 **E10 · Snowball reveals.** Three revelations in one sweep at the climax
 (they're related; they're siblings; they're twins). Space them, and let the
 characters react to each before the next lands.
+
+## T · Twists and plot devices
+
+From Alyssa Matesic's channel (AM). A twist has to surprise and still feel
+earned; E2 checks the breadcrumbs for the last-act twist, and Blueprint B26
+asks the same question of the whole plan. T1–T3 are held for candidates.
+
+**T4 · Overused twists.** (AM) None is banned; each one is a question.
+- *Long-lost relative:* is the relation necessary, and do both backstories
+  hold up?
+- *The perfect character turns out bad:* readers now suspect anyone too
+  perfect. Make everyone flawed and everyone a suspect.
+- *The misleading protagonist:* what does the book gain if the reader knows
+  from the start?
+- *It was all a dream:* reveal it in the first third or the first half, not
+  at the end.
+- *Back from the dead:* leave the death open rather than insisting on it.
+- *Check:* list every twist in scope against these five. A match is a
+  finding only if the questions above have no answer on the page.
+
+**T5 · Telegraphing.** (AM) The outcome is given away before it happens: two
+exes who keep thinking about each other give the reunion away.
+- *Fix:* give the character more than one plausible path (a new love
+  interest too), so the outcome is earned but not certain.
+- *Keep when:* the genre fixes the outcome (romance, R8); then the *how*
+  must stay uncertain (E7).
+
+## N · Exposition and narrative distance
+
+From Alyssa Matesic's channel (AM). N2–N5 and N7–N9 are held for
+candidates.
+
+**N1 · The lift-out test.** (AM) Sharper S6 (backstory dump) and M5. If a
+paragraph could be lifted out and still make complete sense on its own, like
+an encyclopedia entry, it's an info dump. Good exposition is woven in so
+tightly it can't be extracted.
+- *Find:* for each paragraph of background (history, how a thing works,
+  who someone is), try lifting it out. If the scene reads the same without
+  it and it reads the same alone, flag it.
+- *Also:* the dump often shifts into a textbook tone detached from the POV
+  character. Bring it back into her voice and tie it to what she's doing.
+- *Fix:* break it up and thread it through action and thought, close to the
+  moment it matters (see S6 for timing).
+
+**N6 · Missing reaction.** (AM) Bad news, a twist or a shock lands, and the
+POV character's next move is a question or an action with no reaction in
+between. Every action needs an equal and *appropriate* reaction.
+- *Find:* in each consequential exchange, read the line after the
+  revelation.
+- *Fix:* an expression, a remark to someone, or a line of thought, ideally
+  with a personal stake ("he'd been on that treadmill that morning").
+- *Keep when:* the withheld reaction is the point (shock that hasn't landed
+  yet) and the reaction comes soon after.
 
 ## C · Character on the page: reveal, don't describe
 
