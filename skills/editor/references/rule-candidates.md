@@ -14,7 +14,7 @@ Before offering a candidate:
 - Number new rules after the highest existing `U` ID.
 - Keep each rule's wording below, adapted only to fit the file's existing
   sections (`## Prose`, `## Dialogue`, `## Structure`). Create a section if
-  it is missing.
+  it is missing. Endings candidates go in `## Structure`.
 - A rule here is a default for every book. A book that needs an exception
   says so in its style guide by ID ("Overrides U7: this book is omniscient").
 
@@ -69,3 +69,28 @@ Before offering a candidate:
   wants in that moment and what she is afraid of right now. (E-C7)
 - **Chapter endings.** A chapter doesn't end with the character comfortable
   and done for the day unless the reader knows something is waiting. (E-P6)
+- **The stakes sentence.** Before beats or drafting, every chapter's main
+  scene can be put as "she is trying to ___, and if she doesn't, ___", and
+  the page says why it matters to her right now. (E-S11)
+- **An objective, not a wound.** The protagonist's objective is external,
+  concrete and in the present, and the reader can say on the last page
+  whether she got it. No "feel" in it. Plan from the five sentences: what
+  happened before page one, the false belief, what she's trying to do, why
+  it matters to her, what she'll have to do to get it. (E-C10)
+
+## Endings
+
+For the beats of the outline's final act.
+
+- **No bow-tie ending.** Resolve the protagonist's main problems and stop;
+  no inventory of everyone engaged, promoted and thriving. Leave one
+  acknowledged challenge she can be trusted to meet. A genre's promised
+  happy ending (HEA, HFN) stays. (E-E1)
+- **An aftermath scene.** At least one scene after the climax: loose ends
+  tied, what is different now about the protagonist, closing on the feeling
+  the book has built toward, in its own tone. (E-E3)
+- **Stop after the payoff.** Every chapter after the climax changes
+  something; no tour of where every minor character landed. (E-E4)
+- **Close every thread.** Every secondary conflict is acknowledged or
+  resolved by the end, and every strained relationship has its reason, both
+  sides' view and a trajectory on the page. (E-E8)
