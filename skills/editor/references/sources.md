@@ -33,11 +33,11 @@ feedback step) were left out as outside RAMA's scope.
 Alyssa Matesic on YouTube, developmental editor, formerly at a literary
 agency and a Penguin Random House imprint. The author reviewed all 31 videos
 in her craft playlist and chose the items to adopt; the checklist marks them
-(AM) and paraphrases them. Candidates not yet adopted hold the gaps V5 and
-X9–X11.
+(AM) and paraphrases them. Candidates not yet adopted hold the gaps V5,
+X9–X11, T1–T3, N2–N5 and N7–N9.
 
-Items adopted: S11–S13, E1–E10, C10, V6–V8, L14–L21, D8, X12, and
-amendments to L1 (adjective pairs) and L4 (more stock phrases).
+Items adopted: S11–S13, E1–E10, T4–T5, N1, N6, C10, V6–V8, L14–L21, D8,
+X12, and amendments to L1 (adjective pairs) and L4 (more stock phrases).
 
 *To be added: the video table (title, link, checklist items) and which
 videos each item above came from.*
