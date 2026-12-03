@@ -107,12 +107,15 @@ Work from the author's reply. Run **at most three rounds** before narrowing.
 - **Starred or combined premises**: develop each into a pitch paragraph of
   about 150 words: the protagonist and what they want, what stands in the
   way, the turn at the middle, the ending, and why this story needs this
-  period and place. Then test it in three lines:
-  - **The middle:** what happens in chapters 8–15? If you can't say, the
-    premise has no middle; say so.
-  - **The ending:** does it answer the question the opening asks?
-  - **The narrator:** who tells it, and what they know that the reader
-    doesn't.
+  period and place. Then test it in three lines (the full versions are
+  Blueprint items B6, B14 and B23, which `/rama:blueprint` runs once the
+  outline exists):
+  - **The middle (B6):** what happens in chapters 8–15? If you can't say,
+    the premise has no middle; say so. The essence sentence shows why: she
+    wants ___ because ___, but ___ is in the way.
+  - **The ending (B14):** does it answer the question the opening asks?
+  - **The narrator (B23):** who tells it, and what they know that the
+    reader doesn't.
 - **"More like X"**: 6–8 fresh premises in that direction, none repeating
   earlier ones.
 - **"None of these"**: take the reason seriously, restate the constraints

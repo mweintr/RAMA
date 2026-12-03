@@ -97,6 +97,10 @@ Say right away: `Editor's Desk · <scope>. Reading…`
    thread pick-up) and the chapter after if it exists.
 4. The latest Check Report and `<Title> - Editor Notes.md`, for findings
    already raised or kept on purpose.
+5. `<Title> — Blueprint.md`, if present: its sentences (essence, stakes,
+   misbelief, central question, target feeling), the POV plan and the
+   suspense ledger, so a finding can be measured against the plan the
+   author already approved.
 
 Then decide which groups run:
 
@@ -142,6 +146,29 @@ says. Where a check is mechanical, measure instead of guessing:
 
 Put these worksheets in the report: they are what lets the author see the
 pattern, and some (the scene list) are worth keeping.
+
+**Citing the Blueprint.** When a Blueprint exists and a finding's item
+asks the chapter-sized version of a Blueprint question, cite the Blueprint
+item in the finding ("see Blueprint B20") and quote the Blueprint's sentence
+when the chapter departs from it. The pairs:
+
+| Editor item | Blueprint item |
+|---|---|
+| S11, C10 | B6 essence sentence |
+| C2, C3 | B8 misbelief and arc |
+| S8 | B9 agency |
+| O6, E7 | B10 target feeling |
+| R8, E3 | B16 beat-sheet map (romance) |
+| E group | B17 the ending against the opening |
+| V1, M1 | B23 POV choice |
+| E2 | B26 reveal order and twists |
+| S12, P1, P6 | B27 suspense ledger |
+| E9 | B30 series or standalone |
+
+A chapter that escalates nothing (it repeats an earlier fight) also cites
+B20, and a chapter whose ending closes every open loop cites B27, even
+though no editor item names them yet. Don't re-argue a Blueprint finding the
+author kept on purpose.
 
 Locate every finding as `ch.para` (see `project-files.md → Paragraph IDs`)
 and quote the shortest span that shows it.

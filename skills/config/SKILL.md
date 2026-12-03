@@ -216,4 +216,9 @@ Finish with three lines at most:
 
 > Project configured: [N] chapters, [M] written. Files: [list].
 > [K] decisions logged; [J] open threads will come up in `beats`. Author Rules: [N rules | none]. [Series: book N of M, Series Bible imported.]
-> Next: `/rama:beats [first unwritten chapter]` (or `/rama:research [that chapter]` first, if the book leans on a period, place or trade the files don't yet document).
+> Next: `/rama:blueprint` to test the whole story plan before any chapter is beaten (or `/rama:blueprint --draft` if chapters are already written). Then `/rama:beats [first unwritten chapter]` (or `/rama:research [that chapter]` first, if the book leans on a period, place or trade the files don't yet document).
+
+Offer `/rama:blueprint` whenever this run built or verified the outline. If a
+Blueprint file already exists and the outline changed a lot in this run, say
+so and suggest rerunning it. Skip the blueprint line when every outline
+chapter already has beats.
