@@ -9,7 +9,8 @@
    rama-<skill> and /rama:<x> usages changed to /rama-<x>, ready to upload
    in claude.ai under Settings > Capabilities > Skills.
 
-Stops first if any skill description contains < or >, which claude.ai rejects.
+Stops first if any skill description contains < or > or runs over 1024
+characters, which claude.ai rejects.
 
 Run from the repo root:  python3 scripts/build.py
 """
@@ -33,6 +34,8 @@ def validate():
             bad.append(f'{f.relative_to(ROOT)}: no description')
         elif re.search(r'[<>]', m.group(1)):
             bad.append(f'{f.relative_to(ROOT)}: description contains < or > (claude.ai reads it as an XML tag)')
+        elif len(m.group(1).strip()) > 1024:
+            bad.append(f'{f.relative_to(ROOT)}: description is {len(m.group(1).strip())} characters (claude.ai allows 1024)')
     if bad:
         raise SystemExit('Build stopped:\n  ' + '\n  '.join(bad))
 
