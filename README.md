@@ -19,6 +19,7 @@ by Simone Di Roma (MIT). Several of its editorial skills are adapted here.
 |---|---|
 | `/rama:brainstorm` | Starting from nothing, or from a seed? RAMA offers a spread of premises, you star, strike and combine until one holds, then it saves the **Concept** file for config to build on. |
 | `/rama:config` | Finds and checks the project files and asks about gaps and contradictions. Builds any missing file by interview, or adapts an old style guide. Creates your **Author Rules** if you have none. For book 2 of a series onward, imports the earlier books into a **Series Bible**. Writes the **RAMA Log**. |
+| `/rama:blueprint` · `--draft` · `engine` · `pivot "change"` | Tests the whole story plan before any chapter is beaten: premise, engine (want, stakes, obstacle), shape, conflict, how it's told (POV, structure, twists, and a suspense ledger built on the Zeigarnik effect) and package (length, series, title). 31 items distilled from Alyssa Matesic's storytelling-fundamentals playlist. Fills in each item's sentence from your files and surveys you for the rest; fixes go into the outline one at a time with your OK. `--draft` reverse-outlines a written draft first (for pantsers); `pivot` plans what to plant earlier when you change direction mid-draft. Writes *Title — Blueprint.md*, which beats, structure and editor read. |
 | `/rama:research 5` · `"topic"` | Researches the period, place, trade or objects chapter 5 needs, on the web, before beats. Saves sourced, date-checked facts to the story bible's **Research** section and asks about any conflict with what the bible already says. |
 | `/rama:beats 5` | Story beats for chapter 5, built on the outline **and** on what chapters 1–4 actually established. Surveys you first, then saves to the Beats file. Choose **Approve and compose** to go straight on to compose. |
 | `/rama:compose 5` | Writes chapter 5 from its beats, to the style guide, into its own Claude Doc (*Title - Chapter 5*). Self-checks it, runs `/rama:check 5` and the Editor's Desk (`/rama:editor 5`) on it, then presents the Doc and adds the chapter to the manuscript. |
@@ -59,6 +60,7 @@ The Shape of the Sea/
 ├── The Shape of the Sea Style Guide.md
 ├── The Shape of the Sea — Story Bible.md    # if a series or complex; research adds ## Research
 ├── The Shape of the Sea.md                  # the manuscript: every chapter, one file
+├── The Shape of the Sea — Blueprint.md      # written by blueprint (optional)
 ├── The Shape of the Sea — Beats.md          # written by beats
 ├── The Shape of the Sea — RAMA Log.md       # written by config; RAMA's memory
 ├── The Shape of the Sea — Check Report.md   # written by check (and polish)

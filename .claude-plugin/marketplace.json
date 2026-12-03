@@ -8,7 +8,7 @@
       "name": "rama",
       "source": "./",
       "version": "0.4.0",
-      "description": "Ghost-writing workflow for novels: config, research, beats, compose, check, editor, polish, structure, ripple, compile, pitch, plus editorial tools adapted from ghost-writer.",
+      "description": "Ghost-writing workflow for novels: config, blueprint, research, beats, compose, check, editor, polish, structure, ripple, compile, pitch, plus editorial tools adapted from ghost-writer.",
       "category": "productivity",
       "keywords": ["writing", "novel", "fiction", "ghost-writer"]
     }

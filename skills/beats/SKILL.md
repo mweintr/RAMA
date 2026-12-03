@@ -1,6 +1,6 @@
 ---
 name: beats
-description: Create the story beats for one chapter of a RAMA book. Reads the outline entry, synopsis, story bible (with its Research section), style guide, Author Rules, Series Bible, the RAMA Log and every chapter already written, asks the author survey questions about anything unresolved, then writes a numbered beat list and saves it to the Beats file, with the option to go straight on to compose. Usage /rama:beats 5 (beats for the fifth chapter). Run before /rama:compose.
+description: Create the story beats for one chapter of a RAMA book. Reads the outline entry, synopsis, story bible (with its Research section), style guide, Author Rules, Series Bible, Blueprint, the RAMA Log and every chapter already written, asks the author survey questions about anything unresolved, then writes a numbered beat list and saves it to the Beats file, with the option to go straight on to compose. Usage /rama:beats 5 (beats for the fifth chapter). Run before /rama:compose.
 ---
 
 # RAMA: Beats
@@ -52,6 +52,12 @@ Then read, in order:
    `n` itself already exists, read it too and ask whether to re-beat it.
 9. **Beats file**: earlier chapters' beats, so the structure doesn't repeat
    itself.
+10. **Blueprint** (`<Title> — Blueprint.md`, if present): the essence
+    sentence, the plot map, the POV plan and the suspense ledger (B27). Find
+    every ledger item (`SL1`, `SL2`…) this chapter is planned to open or pay
+    off, the guns already planted that are still waiting, and the chapter's
+    line in the ledger's *Ends on* table. A Decision or a change to the
+    outline made since the Blueprint ran wins over it.
 
 If earlier chapters are missing (beats for 5 with only 1–3 written), say so,
 and work from the outline for the gap. Mark any beat that depends on the
@@ -75,6 +81,10 @@ chapter:
   `/rama:research <n>` in one line. Don't block on it.
 - Series threads (Threads Carried Forward) that this chapter could touch, and
   anything the outline plans that contradicts an earlier book.
+- With a Blueprint: a ledger item due here that the outline entry doesn't
+  pay off, a chapter whose ending would close every loop still open (the
+  Zeigarnik rule: close a loop only when another is already open), or beats
+  that break the POV plan.
 
 ## Step 3: Survey
 
@@ -112,6 +122,10 @@ what the reader knows at its end that they didn't at its start.
 - Continuity: facts this chapter will establish (for the Ledger).
 - Threads opened: … / Threads paid off: …
 - Held back: what the narrator withholds here, and where it pays off.
+- Suspense ledger (with a Blueprint): opens SL4 (the handoff to Sharp) ·
+  pays off SL3 (the second key) · still waiting: SL1, SL2.
+- Leaves open: the question, unease or unresolved feeling the last beat
+  leaves the reader with.
 
 **For compose:** open questions deferred from the survey, plus [ASSUMED] items.
 ```
@@ -127,6 +141,11 @@ Rules for the beats:
   and its frame/tense rules.
 - Scene word estimates should add up to the chapter target.
 - Every survey answer must show up in a beat.
+- With a Blueprint, every ledger item this chapter opens or pays off has a
+  beat that does it, tagged `(SL3)`. The **Leaves open** line is never empty:
+  if nothing is left open, say so as a finding before the survey and offer a
+  last beat that opens something (B27). A new gun or question the beats add
+  gets a ledger ID in the Carry-forward, marked `(New)`.
 - **Names.** When a beat needs a name no file gives (a minor character, a
   boat, an inn), invent one that fits the period and place, and never one on
   the Author Rules' banned list or a respelling of one. Check it against the
@@ -144,7 +163,8 @@ Then save:
   file if needed, with `# <Title> — Beats` as its first line). Keep chapters in
   order.
 - In the RAMA Log: set Chapter Status → Beats `✓ <date>`, add new Decisions,
-  update Open Threads, and add every invented name to **Names**
+  update Open Threads (marking ledger items opened or paid off here, with
+  their `SL` IDs), and add every invented name to **Names**
   (`ch 5 · Ruth · Sharp's skiff · beats`).
 
 Finish with:

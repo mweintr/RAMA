@@ -37,6 +37,12 @@ START A BOOK
   /rama:brainstorm [seed]         From nothing or a seed to one story concept
   /rama:config                    Check the project files, fill gaps, write the RAMA Log;
                                   creates Author Rules; imports earlier books in a series
+  /rama:blueprint [--draft]       Test the whole story plan before beats: premise, engine,
+                                  shape, conflict, telling, package; --draft reverse-outlines
+                                  a written draft first
+  /rama:blueprint engine · pivot "change"
+                                  One part only (premise, engine, shape, conflict, telling,
+                                  package); pivot plans the plants for a change of direction
   /rama:character-interview Name  Deep profile for an important character (optional)
   /rama:research 5 · "topic"      Sourced period, place and trade facts for the bible,
                                   before beats

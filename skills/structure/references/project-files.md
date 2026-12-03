@@ -41,6 +41,7 @@ answer in the RAMA Log.
 | Characters | `characters/<Name>.md` | optional | Deep profiles from `character-interview`. |
 | Corrections | `<Title> — Corrections.md` | optional | Queue used by `corrections`. |
 | Concept | `<Title> — Concept.md` | created by brainstorm | The approved story concept a new book starts from. `config` builds the synopsis from it; once the synopsis exists, the synopsis wins. |
+| Blueprint | `<Title> — Blueprint.md` | optional, created by blueprint | The whole-book story plan tested against storytelling fundamentals: the filled-in sentences (hook, essence, spine), the plot map with turn positions as percentages, the suspense ledger (open questions and planted guns, IDs `SL1`, `SL2`…, each with its planned payoff), the POV plan, the structure choice, and the findings with their outcomes. `beats`, `structure` and `editor` read it. |
 | Author Rules | `Author Rules.md` | optional, created by config | Rules for **every book the author writes** (tense, banned words, banned character names). Rule IDs `U1`, `U2`…. See *Author Rules* below. |
 | Research | `## Research` section in the story bible | created by research | Sourced, dated facts about the period, place, trades and objects the book needs. Entry IDs `R1`, `R2`…. See *Research* below. |
 | Series Bible | `<Series> - Series Bible.md` | book 2 onward, created by config | What earlier books in the series established: characters, continuity, threads carried forward, Author Rules. See *Series* below. |
@@ -252,6 +253,7 @@ time a chapter is composed or a fix is applied.
 ## Open Threads
 Promises, setups and questions the text has raised and not yet paid off,
 with the chapter that raised them and the chapter the outline pays them off in.
+`blueprint` adds its suspense-ledger items here, tagged `(blueprint B27)`.
 
 ## Names
 Every name RAMA invented (a minor character, a boat, a street, an inn), with
@@ -270,7 +272,7 @@ Kept in `<Title> - Matter.md`. Status is `wanted`, `drafted`, `approved` or
 
 ## Check History
 `2026-11-20 · check 5-7 · 14 findings, 12 fixed, 2 kept as intentional.`
-`editor`, `polish` and `ripple` log here too.
+`blueprint`, `editor`, `polish` and `ripple` log here too.
 ```
 
 ## Writing back

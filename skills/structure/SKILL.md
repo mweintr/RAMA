@@ -1,6 +1,6 @@
 ---
 name: structure
-description: Whole-book structure report for a RAMA book, published as an interactive artifact the author can share. Charts tension and pacing per chapter, chapter-length balance against the targets, POV distribution, every Open Thread with where it was set up and paid off (or not), and scenes that repeat a function, then ends with ranked suggestions. Read-only; changes nothing in the book without the author's approval. Usage /rama:structure.
+description: Whole-book structure report for a RAMA book, published as an interactive artifact the author can share. Charts tension and pacing per chapter, chapter-length balance against the targets, POV distribution, every Open Thread with where it was set up and paid off (or not), and scenes that repeat a function, plus where the draft has drifted from the Blueprint's plot map and suspense ledger if one exists, then ends with ranked suggestions. Read-only; changes nothing in the book without the author's approval. Usage /rama:structure.
 ---
 
 # RAMA: Structure
@@ -29,6 +29,8 @@ Say right away: `Structure report for <Title>. Reading the whole book…`
 4. **Beats**: every chapter's scenes and functions.
 5. **Manuscript**: every written chapter, in full.
 6. **Series Bible** (book 2 onward): Threads Carried Forward.
+7. **Blueprint** (`<Title> — Blueprint.md`, if present): the sentences, the
+   plot map, the suspense ledger, the POV plan and the structure choice.
 
 This is a long read. On a big book, work Part by Part and keep running notes
 rather than holding every chapter in mind at once.
@@ -62,6 +64,24 @@ where it pays off (`ch.para`) or where the outline plans to, and its state:
 **paid off**, **planned** (payoff in an unwritten chapter), **overdue**
 (the planned chapter is written and doesn't pay it off), or **dropped** (no
 payoff anywhere).
+
+**Drift from the Blueprint** (only if a Blueprint exists). Compare the
+drafted book with the plan, and flag where they part:
+- *Plot map:* each turn's planned chapter and position against where the
+  draft puts it. Flag a turn more than 5 points of the book away from plan,
+  or missing.
+- *Suspense ledger:* each `SL` item's state in the draft: paid off where
+  planned, paid off elsewhere, **overdue**, or **dropped**; any gun that
+  fires without a plant; and any stretch of written chapters where every
+  loop is closed at once.
+- *Sentences:* whether the draft still delivers the essence sentence (B6),
+  the conflict at 25, 50 and 75% (B20), the climax (B14) and the POV plan
+  (B24). A second half that drifts from the first is the main thing to
+  catch.
+
+Drift isn't wrong in itself: the draft may have found a better book. Each
+item says which way to resolve it: update the Blueprint (`/rama:blueprint
+--draft`) or bring the draft back to the plan (`/rama:ripple`).
 
 **Repeated functions.** Give each scene a function in a few words (*reveals
 the key*, *Harold refuses help*, *arrival by sea*). Flag scenes that do the
@@ -97,7 +117,9 @@ Publish the report as an **interactive artifact** the author can share:
   across the book, with Part boundaries and *planned* chapters shown
   differently; chapter lengths against target; POV distribution; the Open
   Threads table with set-up and payoff places and state, filterable by state;
-  repeated functions; the ranked suggestions.
+  drift from the Blueprint, if one exists (the plot map's planned against
+  actual positions on the tension chart); repeated functions; the ranked
+  suggestions.
 - Make it explorable: hover or tap a chapter in any chart to see its scores,
   reasons and scenes, and filter the threads table. Keep it readable on a
   phone.

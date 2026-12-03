@@ -16,7 +16,9 @@ Read `references/project-files.md` first.
 3. Manuscript: chapter headings and word counts only.
 4. `<Title> — Check Report.md`: header and Status column only.
 5. `<Title> — Corrections.md` (if present): count the open rows.
-6. File modification times, to see what was touched last.
+6. `<Title> — Blueprint.md` (if present): its run line and the Status column
+   of its Findings table.
+7. File modification times, to see what was touched last.
 
 If no RAMA Log exists, the only recommendation is `/rama:config`.
 
@@ -30,6 +32,7 @@ Last touched: Chapter 9, composed 2026-11-18
 Beats ready, not composed: 10
 Check: chapters 1–8 checked; 9 not yet. 2 open findings (ch 7)
 Open threads due soon: the Cranmers' net-shed key (pays off ch 11)
+Blueprint: run 2026-11-12 · 2 findings still open
 Decisions logged: 23
 
 → Next: /rama:check 9
@@ -43,10 +46,14 @@ Take the first rule that applies:
 2. Open corrections in the queue → `/rama:corrections`.
 3. A chapter composed and never checked → `/rama:check <n>`.
 4. A chapter with beats and no draft → `/rama:compose <n>`.
-5. The next outline chapter has no beats → `/rama:beats <n>` (or
+5. No chapter has beats yet and there is no Blueprint file →
+   `/rama:blueprint`, or `/rama:blueprint --draft` if chapters are already
+   written (a pantser's draft). It's optional, so name `/rama:beats <n>` as
+   the alternative.
+6. The next outline chapter has no beats → `/rama:beats <n>` (or
    `/rama:research <n>` first, if the chapter leans on a period, place or
    trade the bible's Research section doesn't cover).
-6. All chapters drafted and checked → `/rama:check all`, then
+7. All chapters drafted and checked → `/rama:check all`, then
    `/rama:structure`, `/rama:polish all` and `/rama:compile`. Mention
    `/rama:pitch` once the book is compiled.
 
